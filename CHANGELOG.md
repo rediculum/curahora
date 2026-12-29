@@ -2,6 +2,20 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.6.0 – 29.12.2026
+
+### Neu
+
+- «Noch verfügbar» in der Jahresübersicht zeigt neben jedem Balken, wie viel Prozent der Lohngrenze erreicht sind; bei einer Überschreitung entfällt die Angabe.
+
+### Geändert
+
+- Der Druckknopf der Jahresübersicht steht rechts im Filterfeld neben dem Jahr.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen.
+
 ## 1.5.0 – 29.12.2026
 
 ### Lizenz
