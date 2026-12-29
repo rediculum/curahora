@@ -8,7 +8,7 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 
 ![Zeiterfassung mit erfassten Stunden und Wochenwarnung](docs/zeiterfassung.png)
 
-> Alle Personen und Angaben in den Bildschirmfotos sind erfunden. Eine neue Installation enthält die Beispielpersonen «Erika Beispiel» (Arbeitgeberin) und «Felix Muster» (Mitarbeiter); die gezeigten Einsätze wurden für die Bilder erfasst. Für die Statistik kommen zwei weitere erfundene Personen hinzu.
+> Alle Personen und Angaben in den Bildschirmfotos sind erfunden. Eine neue Installation enthält die Beispielpersonen «Erika Beispiel» (Arbeitgeberin) und «Felix Muster» (Mitarbeiter); die gezeigten Einsätze wurden für die Bilder erfasst. Für Lohnabrechnung, Jahresübersicht, Statistik, Verwaltung und NBU kommen zwei weitere erfundene Personen hinzu.
 
 ## Funktionen
 
@@ -43,6 +43,10 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 ### Verwaltung
 
 ![Verwaltung](docs/verwaltung.png)
+
+### NBU-Abzug pro Person
+
+<img src="docs/nbu-person.png" alt="Person bearbeiten mit NBU-Schalter und Wochenschnitt" width="420">
 
 ### CSV-Import
 
