@@ -1,0 +1,507 @@
+:root{color-scheme:light dark;--bg:#f4f5f9;--card:#fff;--line:#e2e4ec;--text:#171a26;--accent:#2563eb}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1117;--card:#181b24;--line:#2b2f3d;--text:#e8e9ef;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1117;--card:#181b24;--line:#2b2f3d;--text:#e8e9ef;--accent:#2563eb}}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--text);max-width:64rem;margin:auto;padding:1rem}
+h1{font-size:1.7rem;letter-spacing:-.02em;margin:1.8rem 0 .8rem}h2{font-size:1.15rem;margin-top:1.8rem}
+form,table{background:var(--card);border:1px solid var(--line);border-radius:14px}
+form{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem;padding:1rem;margin:0 0 .7rem}
+table{width:100%;border-spacing:0;padding:.3rem .8rem;display:block;overflow-x:auto}tbody{display:table;width:100%}
+td{padding:.65rem .4rem;border-bottom:1px solid var(--line)}tr:last-child td{border:0}
+td form{border:0;padding:0;margin:0;justify-content:end}p{margin:.3rem 0}
+input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;flex:1;min-width:8rem}
+label input{display:block}
+button,.btn{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:9px;padding:.55rem 1.1rem;cursor:pointer;text-decoration:none;display:inline-block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+td button{background:transparent;color:inherit;border:1px solid var(--line)}
+textarea{width:100%;font:13px/1.5 ui-monospace,monospace;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:.8rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;overflow-x:auto}
+
+/* Abrechnungsblatt: immer hell, wie auf Papier */
+.sheet{background:#fff;color:#1a1a1a;font:14px/1.55 Roboto,Arial,sans-serif;display:flex;flex-direction:column;padding:2.5rem;border:1px solid #ccc;border-radius:14px;overflow-x:auto}
+.sheet .body{white-space:pre-wrap}
+.sheet .employer{margin-top:1rem;text-align:center}
+.sheet h1{font-size:1.6rem;font-weight:700;color:#222}
+.sheet table{display:table;width:100%;white-space:normal;border-collapse:collapse;background:none;border:0;border-radius:0;padding:0;margin:.4rem 0;font-variant-numeric:tabular-nums}
+.sheet thead{display:table-header-group}.sheet tbody{display:table-row-group}
+.sheet th{background:#ebebeb;color:#222;font-weight:500;padding:.5rem .7rem;border-bottom:2px solid #555;text-align:right}
+.sheet td,.sheet tr:last-child td{padding:.38rem .7rem;border-bottom:1px solid #ddd}
+.sheet td{text-align:right}
+.sheet th:first-child,.sheet td:first-child{text-align:left;white-space:nowrap}
+.sheet tbody tr:nth-child(even) td{background:#f7f7f7}
+.sheet .sum tr:last-child td{font-weight:700;font-size:1.1em;background:#ebebeb;border-top:2px solid #555;border-bottom:2px solid #555}
+@media print{
+@page{size:A4;margin:20mm}
+body{background:#fff;max-width:none;padding:0}
+body>:not(.sheet){display:none}
+/* Grosszügiges Layout, ausgelegt auf höchstens 15 Einsätze pro Monat */
+.sheet{min-height:255mm;border:0;border-top:5px solid #555;border-radius:0;padding:5mm 0 0;overflow:visible;font-size:10.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet h1{font-size:22pt}
+.sheet table{margin:2mm 0}
+.sheet tr{break-inside:avoid}.sheet td,.sheet tr:last-child td{padding:.9mm 2.5mm}.sheet th{padding:1.8mm 2.5mm}
+.sheet .sum tr:last-child td{padding:2mm 2.5mm}
+}
+fieldset.time{display:flex;align-items:center;gap:.3rem;border:0;margin:0;padding:0}fieldset.time legend{padding:0}fieldset.time select{min-width:4.5rem}
+.sheet .date{float:right}
+button.right{margin-left:auto}
+.actions{display:flex;justify-content:flex-end;align-items:center;gap:.5rem}
+.actions a.edit{color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:.55rem 1.1rem}
+form.row p{flex:1 1 8rem;margin:0}form.row input{width:100%;min-width:0}
+input.zip{flex:0 0 5.5rem;min-width:0}
+/* Design-Umschalter */
+
+/* Schmale Bildschirme. «screen», damit Druck und PDF unverändert bleiben */
+@media screen and (max-width:700px){
+body{padding:.6rem}
+h1{font-size:1.4rem;margin:1.3rem 0 .6rem}
+.sheet+*,p>button[type=button]{width:100%}
+form{flex-direction:column;align-items:stretch;padding:.8rem}
+form input,form select,form.row p,input.zip{flex:none;width:100%;min-width:0;min-height:2.75rem}
+form.row p{min-height:0}
+label{display:block}
+button,.btn{min-height:2.75rem}
+button.right{margin-left:0}
+form>a{text-align:center;padding:.5rem}
+fieldset.time{width:100%}fieldset.time select{flex:1;width:auto}
+table.entries{padding:.2rem .8rem}
+table.entries tbody,table.entries tr{display:block;width:100%}
+table.entries tr{display:flex;flex-wrap:wrap;gap:.1rem .9rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+table.entries tr:last-child{border:0}
+table.entries td,table.entries tr:last-child td{border:0;padding:0}
+table.entries td:first-child{font-weight:600}
+table.entries td:last-child{flex:1 0 100%;margin-top:.4rem}
+.actions>*{flex:1;text-align:center}
+.actions form{display:flex;flex-direction:column}
+.sheet{padding:1rem .75rem;font-size:13px}
+.sheet h1{font-size:1.2rem}
+.sheet table{font-size:11px}
+.sheet th,.sheet td,.sheet tr:last-child td{padding:.35rem .2rem;vertical-align:top}
+.sheet th:first-child,.sheet td:first-child{white-space:normal}
+}
+.version{margin-top:2rem;text-align:center;font-size:.8rem;opacity:.6}
+/* Icons in Menü und Titeln */
+.icon{width:1.25em;height:1.25em;flex:none;fill:currentColor}
+h1{display:flex;align-items:center;gap:.65rem}
+.badge{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;font-size:1.15rem;box-shadow:0 4px 12px rgb(37 99 235/.35)}
+@media screen and (max-width:700px){.badge{width:2.1rem;height:2.1rem;font-size:1rem}}
+
+
+/* HTML-Elemente in der Abrechnungsvorlage */
+.sheet h1,.sheet h2,.sheet h3{display:block;line-height:1.25;margin:0;color:#222;letter-spacing:0}
+.sheet h2{font-size:1.3em}.sheet h3{font-size:1.1em}
+.sheet p{margin:0}.sheet ul,.sheet ol{margin:0;padding-left:1.4rem}
+.sheet hr{border:0;border-top:1px solid #999;margin:.4rem 0}
+
+/* Bearbeiten und Löschen als Icon-Buttons */
+.actions a.edit,.actions button.del{display:grid;place-items:center;box-sizing:border-box;width:2.5rem;height:2.5rem;min-height:0;padding:0;flex:none}
+.actions a.edit:hover{background:var(--line)}
+.actions button.del:hover{background:#c62828;border-color:#c62828;color:#fff}
+.actions .icon{width:1.25rem;height:1.25rem}
+@media screen and (max-width:700px){.actions a.edit,.actions button.del{width:2.75rem;height:2.75rem}.actions form{flex:none}}
+
+/* Effekte. Nur am Bildschirm, Druck und PDF bleiben unverändert */
+@media screen{
+:root{--tint:color-mix(in srgb,var(--accent) 9%,transparent);--shadow:0 1px 2px rgb(15 23 42/.05),0 4px 14px rgb(15 23 42/.05)}
+nav,form,table.entries{box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s}
+form:hover,table.entries:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:0 8px 24px rgb(15 23 42/.10)}
+td form,td form:hover{box-shadow:none}
+table.entries td{transition:background-color .15s,box-shadow .15s}
+table.entries tr{transition:background-color .15s}
+table.entries tr:hover td{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+@media(max-width:700px){table.entries tr:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}table.entries tr:hover td{background:none}}
+table.entries tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--accent);border-radius:8px 0 0 8px}
+table.entries tr:hover td:last-child{border-radius:0 8px 8px 0}
+.sheet tbody td{transition:background-color .15s}
+.sheet tbody tr:hover td{background:#dcdce8}
+input,select,textarea{transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+nav a,#theme,#menu-toggle,.actions a.edit,.actions button.del{transition:background-color .15s,color .15s,border-color .15s,transform .15s,opacity .15s}
+form>button:not(.del),p>button{background:linear-gradient(135deg,#3b82f6,#1d4ed8);transition:transform .15s,box-shadow .15s,filter .15s}
+form>button:not(.del):hover,p>button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgb(37 99 235/.4);filter:brightness(1.08)}
+.actions a.edit:hover,.actions button.del:hover{transform:translateY(-2px)}
+button:active,form>button:active,p>button:active{transform:scale(.97)}
+.badge{transition:transform .25s}
+h1:hover .badge{transform:rotate(-6deg) scale(1.08)}
+body>h1,body>form,body>table,body>.sheet{animation:rise .35s ease backwards}
+body>table{animation-delay:.06s}
+nav.open #menu{animation:drop .18s ease backwards}
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Layout-Tags der Abrechnungsvorlage */
+.sheet .body>h1:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 1rem;border-bottom:3px solid #222;padding-bottom:.6rem;margin-bottom:1.4rem}
+.sheet h1 .t-zeitraum{font-size:.875em;font-weight:300}
+.sheet .t-spalten{display:grid;grid-template-columns:42% 42%;justify-content:space-between;gap:1rem;align-items:start;margin-bottom:1rem}
+.sheet .t-kasten,.sheet .t-grau{padding:.7rem 1rem;border:1px solid #ddd;overflow-wrap:anywhere}
+.sheet .t-grau{background:#f3f3f3;border-color:#f3f3f3}
+.sheet .t-label{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:#666;margin-bottom:.25rem}
+.sheet .body b{font-weight:500}
+.sheet .t-rechts{text-align:right;margin-top:.6rem}
+@media screen and (min-width:701px) and (max-width:850px){.sheet .t-spalten{grid-template-columns:1fr 1fr}}
+@media screen and (max-width:700px){.sheet .t-spalten{grid-template-columns:1fr}}
+@media print{.sheet:has(.body>h1:first-child){border-top:0;padding-top:0}.sheet .body>h1:first-child{padding-bottom:3mm;margin-bottom:6mm}.sheet h1 .t-zeitraum{font-size:.67em}.sheet .t-spalten{gap:4mm}.sheet .t-kasten,.sheet .t-grau{padding:3mm 4mm}}
+
+/* Spaltenüberschriften */
+table.entries th{text-align:left;padding:.55rem .4rem;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.6;border-bottom:2px solid var(--line)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Popup-Fenster */
+dialog{width:min(32rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:0;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(15 23 42/.55);backdrop-filter:blur(3px)}
+form.dialog-form{flex-direction:column;align-items:stretch;gap:.7rem;margin:0;padding:1.2rem;border:0;box-shadow:none;background:none}
+form.dialog-form:hover{box-shadow:none}
+.dialog-form h2{display:flex;align-items:center;gap:.5rem;margin:0 0 .3rem;font-size:1.25rem}
+.dialog-form label{display:block;min-width:0}
+.dialog-form input{width:100%;min-width:0}
+.dialog-form .pair{display:grid;grid-template-columns:7rem 1fr;gap:.7rem}
+.dialog-form [role=alert]{margin:0;padding:.6rem .8rem;border:1px solid #c62828;border-radius:9px;color:#c62828}
+.dialog-form .buttons{display:flex;justify-content:flex-end;gap:.6rem;margin-top:.4rem}
+form.dialog-form button.cancel{background:transparent;color:inherit;border:1px solid var(--line)}
+@media screen{dialog[open]{animation:drop .18s ease}}
+@media screen and (max-width:700px){
+table.entries tr.columns{display:none}
+table.entries td[data-label]:not(:empty){flex:1 0 100%}
+table.entries td[data-label]:not(:empty)::before{content:attr(data-label) ": ";font-size:.8rem;opacity:.6}
+.dialog-form .buttons>*{flex:1}
+}
+
+/* Jahresübersicht */
+.sheet.year .year-title{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:2.5px solid #222;padding-bottom:.4rem}
+.sheet.year .year-title span{font-size:1.25em;font-weight:300}
+.sheet.year .year-sub{margin:.4rem 0 .2rem;color:#555}
+.sheet.year section{margin-top:.9rem}
+.sheet.year .year-person{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1rem}
+.sheet.year .year-person span{font-size:.9em;color:#555}
+.sheet.year table{table-layout:fixed;margin:.25rem 0 0}
+.sheet.year th,.sheet.year td,.sheet.year tr:last-child td{padding:.15rem .45rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet.year th:first-child,.sheet.year td:first-child{width:25%}
+.sheet.year table.all{margin-top:1rem}
+.sheet.year tr.total td{font-weight:700;background:#ebebeb;border-top:1.5px solid #555}
+@media screen and (max-width:700px){.sheet.year table{table-layout:auto}.sheet.year th:first-child,.sheet.year td:first-child{width:auto}}
+@media print{
+.sheet.year{min-height:0;border-top:0;padding:0;font-size:8pt;line-height:1.1}
+.sheet.year h2{font-size:15pt}.sheet.year h3{font-size:10.5pt}
+.sheet.year section{margin-top:1.4mm;break-inside:avoid}
+.sheet.year table{margin-top:.6mm}
+.sheet.year th{padding:.45mm 1.6mm}.sheet.year td,.sheet.year tr:last-child td{padding:.07mm 1.6mm}
+.sheet.year table.all{margin-top:2mm;break-inside:avoid}.sheet.year table.all td{padding:.7mm 1.6mm}
+}
+/* Mittlere Breiten: ohne Menü-Icons passen alle vier Punkte in eine Zeile */
+
+/* Stundensatz beim Bearbeiten eines Eintrags */
+form label.rate input{min-width:0;width:7rem}
+@media screen and (max-width:700px){form label.rate input{width:100%}}
+form label.refresh{display:flex;align-items:center;gap:.5rem;align-self:center}
+form label.refresh input{flex:none;width:1.1rem;height:1.1rem;min-width:0;min-height:0}
+form.row p{flex-basis:11rem}
+.sheet.year h2 small{font-size:.65em;font-weight:400;color:#555;margin-left:.4rem;white-space:nowrap}
+.sheet.year h3 small{font-size:.75em;font-weight:400;color:#555;margin-left:.4rem}
+.sheet.year .year-sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem}
+.sheet.year .year-sub .rates{margin-left:auto;text-align:right}
+
+/* Warnung bei zu vielen Wochenstunden */
+.weekwarn{margin:1rem 0;padding:.8rem 1rem .3rem;border:1px solid #e5737a;border-left:5px solid #d32f2f;border-radius:14px;background:rgb(229 57 53/.10)}
+.weekwarn strong{color:light-dark(#b71c1c,#ff8a80)}
+.weekwarn table{display:table;width:100%;background:none;border:0;padding:0;margin-top:.4rem}
+.weekwarn td{padding:.45rem .4rem;border-bottom:1px solid rgb(211 47 47/.25)}
+.weekwarn tr:last-child td{border:0}
+@media screen and (max-width:700px){.weekwarn table,.weekwarn tbody{display:block}.weekwarn tr{display:flex;flex-wrap:wrap;gap:.1rem .9rem;padding:.45rem 0;border-bottom:1px solid rgb(211 47 47/.25)}.weekwarn tr:last-child{border:0}.weekwarn td,.weekwarn tr:last-child td{border:0;padding:0}}
+
+/* CSV-Import */
+#import-dialog{width:min(48rem,calc(100vw - 1.5rem))}
+#import-dialog p,#import-dialog ol{margin:0}
+#import-dialog ol{padding-left:1.2rem}
+#import-dialog code{overflow-wrap:anywhere}
+#import-dialog table.preview{flex:none;font-size:.85rem;padding:.2rem .6rem}
+table.preview th{text-align:left;padding:.4rem;border-bottom:2px solid var(--line)}
+table.preview td{padding:.35rem .4rem}
+table.preview tr.skip td{opacity:.55}
+table.preview tr.error td{background:rgb(229 57 53/.14)}
+[role=status]{padding:.6rem .9rem;border:1px solid #2e7d32;border-radius:9px;background:rgb(46 125 50/.12)}
+
+/* Infofenster zu Mitarbeitenden */
+.actions button.info{display:grid;place-items:center;box-sizing:border-box;width:2.5rem;height:2.5rem;min-height:0;padding:0;flex:none}
+.actions button.info:hover{background:var(--line);transform:translateY(-2px)}
+.details{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:0}
+.details dt{opacity:.6}
+.details dd{margin:0;overflow-wrap:anywhere;user-select:text}
+@media screen and (max-width:420px){.details{grid-template-columns:1fr;gap:0}.details dd{margin-bottom:.5rem}}
+
+/* Abzüge in einer Zeile, in gleich breiten Spalten */
+@media screen and (min-width:701px){form.deductions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end}
+form.deductions button{grid-column:4;grid-row:1;margin-bottom:var(--p-gap,0)}
+form.deductions p input{width:100%;min-width:0}}
+/* Auf schmalen Bildschirmen keine grossen Lücken zwischen den Feldern */
+@media screen and (max-width:700px){form.row p{flex-basis:auto}}
+
+/* Mitarbeitende auf schmalen Bildschirmen: Angaben links, Knöpfe daneben */
+@media screen and (max-width:700px){
+table.entries.staff tr:not(.columns){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 .35rem;align-content:center;align-items:center}
+table.entries.staff td[data-label]:not(:empty)::before{content:none}
+table.entries.staff td:nth-child(1),table.entries.staff td:nth-child(2){grid-column:1/3}
+table.entries.staff td:nth-child(3){grid-column:1}
+table.entries.staff td:nth-child(4){grid-column:2}
+table.entries.staff td:last-child{grid-column:3;grid-row:1/4;margin:0}
+table.entries.staff td:only-child{grid-column:1/-1;grid-row:auto}
+table.entries.staff .actions{display:flex;gap:.3rem}
+table.entries.staff .actions>*{flex:none}
+table.entries.staff .actions a.edit,table.entries.staff .actions button{display:grid;place-items:center;width:2.5rem;height:2.75rem;padding:0}
+}
+
+/* Arbeitgeber: Die Adresse nutzt den Platz bis zum Speichern-Knopf */
+@media screen and (min-width:701px){form.employer label:nth-of-type(2){flex:1}form.employer label:nth-of-type(2) input{width:100%}}
+
+/* Breite Fenster: jedes Feld so breit wie seine Beschriftung */
+@media screen and (min-width:900px){form.deductions{grid-template-columns:repeat(3,auto) auto;justify-content:space-between}
+form.deductions p input{width:0;min-width:100%}form.deductions label{white-space:nowrap}}
+form.deductions abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+/* Der Titel der Jahresübersicht bleibt im Druck auf einer Zeile */
+@media print{.sheet.year h2{font-size:13.5pt;white-space:nowrap}}
+
+
+/* Rückmeldung, Monatsnavigation, Monatstotal, Drucker-Icon, Vorlagen-Popup */
+@media screen{
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100vw - 2rem);padding:.7rem 1.1rem;border-radius:10px;background:#1b5e20;color:#fff;box-shadow:0 8px 24px rgb(0 0 0/.3);pointer-events:none;animation:toast-out .4s ease 4s forwards}
+@keyframes toast-out{to{opacity:0;visibility:hidden}}
+.monthnav{display:flex;align-items:center;gap:.4rem;flex:1}
+.monthnav input{flex:1;min-width:0}
+.monthnav a.step{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border:1px solid var(--line);border-radius:9px;color:inherit;padding:0}
+.monthnav a.step:hover{background:var(--line)}
+.monthtotal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;margin:.8rem 0 .7rem;padding:.8rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.go{display:flex;gap:.6rem}
+.go>button.printbtn{display:grid;place-items:center;flex:none;width:2.75rem;height:2.6rem;padding:0}
+.printbtn .icon{width:1.5rem;height:1.5rem}
+#template-dialog{width:min(48rem,calc(100vw - 1.5rem))}
+#template-dialog textarea{min-height:14rem;flex:none}
+#template-dialog table{flex:none;font-size:.85rem}
+#template-dialog p{margin:0;font-size:.85rem}
+}
+@media screen and (max-width:700px){
+.monthnav{flex:none;width:100%}
+.monthnav a.step{width:2.75rem;height:2.75rem}
+.go{width:100%}
+.go>button:first-child{flex:1}
+.go>button.printbtn{height:2.75rem}
+/* 5 Einsätze: Stift und Papierkorb neben den Angaben */
+table.entries.times tr{position:relative;padding-right:5.9rem;min-height:4.2rem;align-content:center}
+table.entries.times td:last-child{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}
+table.entries.times td:only-child{position:static;transform:none}
+table.entries.times tr:has(td:only-child){padding-right:0;min-height:0}
+table.entries.times .actions{display:flex;gap:.3rem}
+table.entries.times .actions>*{flex:none}
+table.entries.times .actions a.edit,table.entries.times .actions button{display:grid;place-items:center;width:2.5rem;height:2.75rem;padding:0}
+}
+
+/* Kopfzeile: Hamburger, Titel, Design-Knopf */
+@media screen{
+nav{position:relative;display:flex;align-items:center;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.4rem}
+#menu-toggle,#theme{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;min-height:0;padding:0;border-radius:10px;background:transparent;color:inherit;font-size:1.3rem}
+#menu-toggle:hover,#theme:hover,nav.open #menu-toggle{background:var(--line)}
+#menu-toggle .icon:last-child,nav.open #menu-toggle .icon:first-child{display:none}
+nav.open #menu-toggle .icon:last-child{display:inline}
+.apptitle{flex:1;min-width:0;text-align:center;font-weight:700;font-size:clamp(.9rem,4.5vw,1.05rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#theme svg{display:none;width:1.35rem;height:1.35rem;fill:currentColor}
+#theme[data-value=auto] svg[data-mode=auto],#theme[data-value=light] svg[data-mode=light],#theme[data-value=dark] svg[data-mode=dark]{display:block}
+#menu{display:none;position:absolute;z-index:10;top:calc(100% + .4rem);left:0;width:16rem;max-width:100%;flex-direction:column;gap:.2rem;padding:.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px rgb(0 0 0/.22)}
+nav.open #menu{display:flex}
+nav a{display:flex;align-items:center;gap:.7rem;padding:.8rem .9rem;border-radius:10px;color:inherit;text-decoration:none}
+nav a:hover{background:var(--line)}
+nav a.on{background:var(--accent);color:#fff}
+}
+@media print{nav{display:none}}
+@media screen and (min-width:701px){.apptitle{font-size:1.5rem}}
+/* Name der betreuten Person im Titel: am Computer daneben, am Handy darunter */
+.apptitle .who{font-weight:400}
+@media screen and (min-width:701px){.apptitle .who::before{content:"– "}}
+@media screen and (max-width:700px){.apptitle{white-space:normal;line-height:1.2}.apptitle .who{display:block;font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* Popup zum Bearbeiten eines Einsatzes */
+#hours-dialog{width:min(26rem,calc(100vw - 1.5rem))}
+#hours-dialog select{width:100%}
+#hours-dialog .times-row{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem}
+#hours-dialog .times-row>*{flex:1;min-width:9rem;margin:0}
+#hours-dialog .times-row select{width:auto;flex:1;min-width:0}
+#hours-dialog label.refresh{display:flex;align-items:center;justify-content:flex-start;gap:.5rem;margin:0;padding:0;align-self:flex-start}
+#hours-dialog label.refresh input{width:auto;flex:none;margin:0}
+/* Kalenderwoche in den erfassten Stunden; am Handy vor dem Datum auf derselben Zeile */
+table.entries.times td.kw{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media screen and (max-width:700px){table.entries.times td.kw,table.entries.times td.date{display:inline-block;width:auto}table.entries.times td.kw{margin-right:.5rem;font-weight:400}table.entries.times td.date{font-weight:600}table.entries.times td.date+td{display:block}}
+/* Farbliche Trennung der Kalenderwochen: getönte Zeile, Randstreifen und KW-Schild */
+table.times tr.wk0{--wk:#2563eb}table.times tr.wk1{--wk:#0d9467}table.times tr.wk2{--wk:#d97706}table.times tr.wk3{--wk:#7c3aed}
+table.times tr[class^=wk]{background:color-mix(in srgb,var(--wk) 10%,transparent)}
+table.times tr[class^=wk]:hover{background:color-mix(in srgb,var(--wk) 22%,transparent)}
+table.times tr[class^=wk]:hover td{background:none}
+table.times tr[class^=wk] td.kw{box-shadow:inset 4px 0 0 var(--wk)}
+table.times td.kw span{display:inline-block;padding:.1rem .5rem;border-radius:999px;background:color-mix(in srgb,var(--wk) 22%,transparent);font-weight:600;font-size:.9em}
+@media screen and (max-width:700px){table.times tr[class^=wk]{box-shadow:inset 4px 0 0 var(--wk);padding-left:.7rem}table.times tr[class^=wk] td.kw{box-shadow:none}}
+@media screen and (min-width:701px){table.times tr[class^=wk] td.kw{padding-left:.9rem}table.times tr[class^=wk] td:last-child{padding-right:.5rem}}
+@media screen and (max-width:700px){table.entries.times tr[class^=wk] td:last-child{right:.4rem}table.entries.times tr[class^=wk]{padding-right:6.3rem}}
+/* Warnung und Einsatzliste am Computer mit gleichen Spalten für Woche, Datum und Name */
+@media screen and (min-width:701px){
+table.times td.kw,.weekwarn td:nth-child(1){width:7rem}
+table.times td.date,.weekwarn td:nth-child(2){width:11rem}
+}
+@media screen and (min-width:701px){.weekwarn td:nth-child(1){width:calc(7rem - 7px)}}
+/* Achtung-Zeichen der Warnung blinkt sanft */
+@media screen{.weekwarn .blink{display:inline-block;animation:blink 2s ease-in-out infinite}}
+@keyframes blink{50%{opacity:.2}}
+/* Roter Rahmen blinkt im gleichen Takt wie das Zeichen */
+@media screen{.weekwarn{animation:blinkframe 2s ease-in-out infinite}}
+@keyframes blinkframe{50%{border-color:rgb(211 47 47/.15)}}
+/* Lohngrenzen pro Jahr */
+.limit-hint{margin:0 0 .8rem;padding:.7rem 1rem;border:1px solid #d97706;border-radius:10px;background:color-mix(in srgb,#d97706 12%,transparent)}
+.limit-hint a{color:inherit}
+#limit-dialog{width:min(26rem,calc(100vw - 1.5rem))}
+#limit-dialog input[readonly]{opacity:.65}
+@media print{.limit-hint{display:none}}
+@media screen and (max-width:700px){
+table.entries.limits tr:not(.columns){position:relative;padding-right:5.9rem}
+table.entries.limits td:last-child{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}
+table.entries.limits td:not(:last-child){display:block;white-space:nowrap}
+table.entries.limits .actions{display:flex;gap:.3rem}
+table.entries.limits .actions>*{flex:none}
+table.entries.limits .actions a.edit,table.entries.limits .actions button{display:grid;place-items:center;width:2.5rem;height:2.75rem;padding:0}
+}
+/* Abzüge am Handy in einer Zeile, der Speichern-Knopf darunter */
+@media screen and (max-width:700px){
+form.row.deductions{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:.6rem}
+form.row.deductions p{margin:0;min-width:0}
+form.row.deductions p input{width:100%;min-width:0}
+form.row.deductions label{white-space:nowrap}
+form.row.deductions button{grid-column:1/-1}
+}
+/* Abzüge am Handy: Beschriftung und Zahl zentriert */
+@media screen and (max-width:700px){form.row.deductions label{display:block;text-align:center}form.row.deductions input{text-align:center}}
+.available{margin:0 0 1rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.available h2{margin:0 0 .4rem;font-size:1rem}
+.available ul{list-style:none;margin:0;padding:0}
+.available li{display:grid;grid-template-columns:10rem 1fr 22rem;gap:.2rem 1rem;align-items:center;padding:.4rem 0;--level:#16a34a}
+.available li.near{--level:#d97706}
+.available li.over{--level:#dc2626}
+.available li.all{margin-top:.3rem;padding-top:.7rem;border-top:1px solid var(--line);font-weight:700}
+.available .bar{height:1.1rem;border-radius:9px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.available .bar i{display:block;height:100%;background:var(--level)}
+.available .rest{text-align:right}
+.available .rest>span{font-weight:400;white-space:nowrap}
+.available li.over .rest>b,.available li.over .rest>span{color:var(--level)}
+.available small{display:block;font-weight:400;opacity:.65}
+.printrow{display:flex;justify-content:flex-end;margin:0 0 .6rem}
+.printrow>button.printbtn{display:grid;place-items:center;width:2.75rem;height:2.6rem;padding:0}
+@media screen and (max-width:850px){.available li{grid-template-columns:1fr auto}.available .name{grid-column:1;grid-row:1}.available .rest{grid-column:2;grid-row:1}.available .bar{grid-column:1/-1;grid-row:2}}
+@media screen and (max-width:480px){.available li{grid-template-columns:1fr}.available .rest{grid-column:1;grid-row:3;text-align:left}.available .bar{grid-row:2}}
+@media print{.available,.printrow{display:none}}
+.newhours label{display:flex;flex-direction:column;gap:0;flex:1;min-width:8rem}
+.newhours label input,.newhours label select{flex:none;width:100%}
+@media screen and (max-width:700px){
+.newhours label{flex:none}
+table.entries.times tr{padding-right:0}
+table.entries.times tr[class^=wk]{padding-right:0}
+table.entries.times td.date+td{flex:1 0 100%;box-sizing:border-box;padding-right:6.2rem;min-height:1.5rem}
+table.entries.times td:last-child,table.entries.times tr[class^=wk] td:last-child{top:.7rem;right:.4rem;transform:none}
+table.entries.times td.date~td:not(.date+td):not(:last-child){font-size:.9em;white-space:nowrap}
+table.entries.times td:only-child{padding-right:0}
+}
+@media screen and (max-width:360px){
+table.entries.times td.kw{margin-right:.2rem;font-size:.85em}
+table.entries.times td.date{font-size:.9em}
+table.entries.times .actions a.edit,table.entries.times .actions button{width:2.1rem}
+table.entries.times .actions{gap:.2rem}
+table.entries.times td.date+td{padding-right:4.8rem}
+}
+@media screen and (min-width:701px){.newhours select,.newhours input[type=date]{height:2.45rem}}
+/* Statistik */
+:root{--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#f2a600;--s4:#ee7fac;--s5:#008a17;--s6:#6a4ce2;--s7:#ec4647;--h1:#b6d5f8;--h2:#6aabf1;--h3:#257de0;--h4:#0f4a96}
+:root[data-theme=dark]{--s0:#338ced;--s1:#e76624;--s2:#00a888;--s3:#d28e05;--s4:#e24d8b;--s5:#0aac23;--s6:#9887ef;--s7:#eb6263;--h1:#0f4a96;--h2:#2370cd;--h3:#519ced;--h4:#b6d5f8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--s0:#338ced;--s1:#e76624;--s2:#00a888;--s3:#d28e05;--s4:#e24d8b;--s5:#0aac23;--s6:#9887ef;--s7:#eb6263;--h1:#0f4a96;--h2:#2370cd;--h3:#519ced;--h4:#b6d5f8}}
+.stats{display:flex;flex-direction:column;gap:.7rem}
+.stats>p{margin:0}
+.stats .card{min-width:0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.stats h2{margin:0 0 .8rem;font-size:1rem}
+.stats small{font-size:.85em;opacity:.65}
+.stats .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.stats .tile{display:flex;flex-direction:column}
+.stats .tile>span{font-size:.85rem;opacity:.65}
+.stats .tile strong{font-size:1.6rem}
+.stats .tile small{font-size:.8rem}
+.stats .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.stats i{display:block;font-style:normal}
+.donut{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.8rem 1.2rem}
+.donut svg{flex:none}
+.donut text{fill:currentColor;text-anchor:middle;font-size:11px;opacity:.65}
+.donut text.big{font-size:21px;font-weight:700;opacity:1}
+.stats table.legend{flex:1 1 13rem;width:auto;background:none;border:0;box-shadow:none;border-collapse:collapse;font-size:.9rem}
+.stats table.legend td{padding:.25rem 0 .25rem .5rem;border:0;text-align:right;white-space:nowrap}
+.stats table.legend td:first-child{padding-left:0;text-align:left;white-space:normal}
+.stats table.legend td:nth-child(n+3){opacity:.65}
+.legend td i,.keys i{display:inline-block!important;width:.8rem;height:.8rem;margin-right:.35rem;border-radius:3px}
+.keys{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:0 0 .6rem;font-size:.85rem}
+.keys.end{justify-content:flex-end;margin:.5rem 0 0}
+.keys .tip{margin-right:auto;font-weight:700}
+.stats i.prev{background:color-mix(in srgb,currentColor 22%,transparent)}
+.columns-chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.3rem;text-align:center;font-size:.75rem}
+.columns-chart .plot{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:11rem;padding-top:1rem;border-bottom:1px solid var(--line)}
+.columns-chart .prev{width:22%;max-width:.8rem;border-radius:3px 3px 0 0}
+.columns-chart .stack{position:relative;display:flex;flex-direction:column-reverse;gap:2px;width:60%;max-width:2.6rem}
+.columns-chart .stack i{min-height:0;border-radius:3px}
+.columns-chart .stack b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-weight:400}
+.columns-chart>div>span{display:block;padding-top:.2rem;opacity:.65}
+.columns-chart>.dim,.heat rect.dim{opacity:.3}
+.hbars{display:grid;grid-template-columns:auto minmax(2rem,1fr) auto;gap:.5rem .7rem;align-items:center;font-size:.9rem}
+.hbars i{height:.9rem;border-radius:0 4px 4px 0}
+.hbars>span:nth-child(3n){text-align:right;white-space:nowrap}
+.cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.stats .cardhead h2{margin:0}
+.stats .cardhead form{margin:0;padding:0;background:none;border:0;box-shadow:none}
+.heat{overflow-x:auto}
+.heat svg{display:block;width:100%;min-width:760px}
+.heat text{fill:currentColor;font-size:11px;opacity:.65}
+.heat rect.none,.keys i.none{fill:color-mix(in srgb,currentColor 10%,transparent);background:color-mix(in srgb,currentColor 10%,transparent)}
+.heat rect.later{fill:none;stroke:var(--line)}
+.heat rect.h1,.keys i.h1{fill:var(--h1);background:var(--h1)}
+.heat rect.h2,.keys i.h2{fill:var(--h2);background:var(--h2)}
+.heat rect.h3,.keys i.h3{fill:var(--h3);background:var(--h3)}
+.heat rect.h4,.keys i.h4{fill:var(--h4);background:var(--h4)}
+@media screen and (max-width:700px){
+.stats .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats .pair{grid-template-columns:minmax(0,1fr)}
+.stats .card{padding:.8rem}
+.stats .tile strong{font-size:1.3rem}
+.columns-chart{gap:.1rem;font-size:.65rem}
+.keys .tip{flex-basis:100%}
+}
+.stats .tile strong{white-space:nowrap}
+@media screen and (max-width:360px){.stats .tile{padding:.8rem .6rem}.stats .tile strong{font-size:1.1rem}}
+.sheet h1 .t-betreuung{flex-basis:100%;font-size:.55em;font-weight:400;color:#555}
+.sheet h1:not(:first-child) .t-betreuung{display:block}
+.hbars.days>span:nth-child(3n+2){border-radius:4px;overflow:hidden;background:color-mix(in srgb,currentColor 9%,transparent)}
+/* Statistik drucken: immer helle Farben, Bildschirmlayout verkleinert auf A4 */
+.stats .printhead,.stats .printonly{display:none}
+@media print{
+html:root:root{color-scheme:light;--card:#fff;--line:#d5d8e0;--text:#171a26;--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#f2a600;--s4:#ee7fac;--s5:#008a17;--s6:#6a4ce2;--s7:#ec4647;--h1:#b6d5f8;--h2:#6aabf1;--h3:#257de0;--h4:#0f4a96}
+body>.stats{display:flex;zoom:.78;gap:.5rem;color:#171a26;animation:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.stats .printhead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:3px solid #222;padding-bottom:.4rem}
+.stats .printhead h2{margin:0;font-size:1.5rem}
+.stats .printonly{display:inline}
+.stats .card{break-inside:avoid;padding:.7rem 1rem}
+.stats h2{margin-bottom:.5rem}
+.stats .cardhead form{display:none}
+.stats .keys .tip{display:none}
+.columns-chart .plot{height:8.5rem}
+.heat{overflow:visible}
+.heat svg{min-width:0}
+}
+@media print{.donut{gap:.8rem}.donut svg{width:110px;height:110px}.stats table.legend{flex-basis:11rem}.stats table.legend td:first-child{white-space:nowrap}.columns-chart .plot{height:10rem}}
+/* Statistik: Filter und Druckknopf in einem Kasten, auch am Handy auf einer Zeile */
+form.statsfilter{align-items:center}
+form.statsfilter>button.printbtn{display:grid;place-items:center;flex:none;width:2.75rem;height:2.6rem;padding:0;margin-left:auto}
+@media screen and (max-width:700px){
+form.statsfilter{flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:.5rem}
+form.statsfilter label{flex:2;min-width:0}
+form.statsfilter label+label{flex:3}
+form.statsfilter select{padding-left:.5rem;padding-right:.3rem}
+form.statsfilter>button.printbtn{height:2.75rem;margin:0}
+}
+footer.version a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+footer.version a:hover{color:var(--text)}

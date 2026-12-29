@@ -1,0 +1,173 @@
+# Curahora
+
+*Curahora* (lat. *cura* = Fürsorge, *hora* = Stunde): Zeiterfassung und Lohnabrechnung für die private Betreuung.
+
+Kleine Web-App für private Arbeitgeber in der Schweiz, die Haushalts- oder Betreuungspersonal beschäftigen und über das **vereinfachte Abrechnungsverfahren** abrechnen: Stunden erfassen, Lohnabrechnungen drucken, Jahresübersicht für die Lohndeklaration erstellen.
+
+Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deutsch.
+
+![Zeiterfassung mit erfassten Stunden und Wochenwarnung](docs/zeiterfassung.png)
+
+> Alle Personen und Angaben in den Bildschirmfotos sind erfunden. Eine neue Installation enthält die Beispielpersonen «Erika Beispiel» (Arbeitgeberin) und «Felix Muster» (Mitarbeiter); die gezeigten Einsätze wurden für die Bilder erfasst. Für die Statistik kommen zwei weitere erfundene Personen hinzu.
+
+## Funktionen
+
+- **Zeiterfassung** in Viertelstunden; Einträge werden in einem Popup bearbeitet
+- **Erfasste Stunden** mit farblich getrennten Kalenderwochen, Filter pro Person, Monatspfeilen und Total (Stunden und Bruttolohn)
+- **Warnung** unter der Liste, wenn jemand mehr als 8 Stunden in einer Woche arbeitet
+- **Lohnabrechnung** auf einer A4-Seite, Druck oder PDF über den Browser
+- **Jahresübersicht** je Person und total; am Bildschirm zusätzlich «Noch verfügbar» bis zu den Lohngrenzen (Franken und Stunden), im Ausdruck ohne Grenzen
+- **Statistik** mit Anteilen je Person, Stunden pro Monat samt Vorjahr, Heatmap über das Jahr und betreuten Wochentagen; Druck oder PDF über den Browser
+- **Verwaltung** von Mitarbeitenden, Abzugssätzen, Lohngrenzen, Arbeitgeber und Abrechnungsvorlage
+- **CSV-Import** mit Vorschau und Erkennung bereits vorhandener Einsätze
+- Stundensatz und Abzugssätze werden **pro Einsatz gespeichert**: Spätere Änderungen verändern alte Abrechnungen nicht
+- Titel mit dem Namen des Arbeitgebers, der in der Regel die betreute Person ist
+- Design automatisch, hell oder dunkel; auch für Mobiltelefone
+- Beträge in Franken (CHF)
+
+## Bildschirmfotos
+
+### Lohnabrechnung
+
+![Lohnabrechnung](docs/lohnabrechnung.png)
+
+### Jahresübersicht
+
+![Jahresübersicht für die Lohndeklaration](docs/jahresuebersicht.png)
+
+### Statistik
+
+![Statistik mit Kennzahlen, Diagrammen und Heatmap](docs/statistik.png)
+
+### Verwaltung
+
+![Verwaltung](docs/verwaltung.png)
+
+### CSV-Import
+
+![Vorschau des CSV-Imports](docs/import-vorschau.png)
+
+### Mobil, dunkles Design
+
+<img src="docs/mobile-dunkel.png" alt="Zeiterfassung auf dem Mobiltelefon" width="320">
+
+## Voraussetzungen
+
+- PHP 8.1 oder neuer mit `pdo_sqlite` und `iconv`
+- Webserver, z. B. nginx mit PHP-FPM
+- ein beschreibbarer Ordner für die Datenbank
+
+## Ausprobieren
+
+Im Projektordner:
+
+```sh
+ABRECHNUNG_DB=/tmp/curahora-demo.db php -S 127.0.0.1:8080 -t public
+```
+
+Danach <http://127.0.0.1:8080> öffnen. Der eingebaute PHP-Server ist nur zum Testen gedacht.
+
+## Installation
+
+Die Datenbank wird beim ersten Aufruf angelegt.
+
+| Einstellung | Bedeutung |
+|---|---|
+| `ABRECHNUNG_DB` | Pfad zur SQLite-Datei (Umgebungsvariable beim PHP-Prozess) |
+| ohne Variable | `data/database.sqlite` im Projektordner |
+
+Der PHP-Benutzer braucht Schreibrechte auf den **Ordner** der Datenbank, nicht nur auf die Datei. Den Ordner ausserhalb von `public/` halten.
+
+### nginx
+
+Als `root` nur den Ordner `public/` freigeben. Gekürztes Beispiel:
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name curahora.example.com;
+    # ssl_certificate und ssl_certificate_key ergänzen
+
+    root /var/www/curahora/public;
+    index index.php;
+
+    auth_basic "Curahora";
+    auth_basic_user_file /etc/nginx/curahora.htpasswd;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    location = /index.php {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_pass php:9000;   # anpassen
+    }
+    location ~ \.php$ { return 404; }
+}
+```
+
+Laufen nginx und PHP-FPM in getrennten Containern, muss die App in beiden unter demselben Pfad liegen.
+
+### Passwortschutz
+
+**Die App hat keine eigene Anmeldung.** Sie speichert IBAN, AHV-Nummern und Löhne und darf deshalb nie ungeschützt erreichbar sein. Vorgesehen ist HTTP Basic Auth im Webserver, **nur zusammen mit HTTPS**:
+
+```sh
+printf 'benutzer:%s\n' "$(openssl passwd -apr1)" > curahora.htpasswd
+```
+
+Zusätzlich empfiehlt sich, den Zugriff auf Heimnetz oder VPN zu beschränken.
+
+## Erste Schritte
+
+1. In der **Verwaltung** Arbeitgeber und Mitarbeitende erfassen, die Beispielpersonen ersetzen.
+2. **Abzugssätze und Lohngrenzen prüfen.** Die Quellensteuer ist mit 5 % vorbelegt; die Lohngrenzen werden in der Verwaltung je Jahr erfasst.
+3. Unter **Zeiterfassung** die Einsätze eintragen.
+4. Unter **Lohnabrechnung** Person und Monat wählen und drucken.
+
+## CSV-Import
+
+Verwaltung → **CSV importieren**. Vorher die Datenbank sichern.
+
+```csv
+Mitarbeiter;Datum;Von;Bis;Stundensatz;AHV;ALV;Quellensteuer
+Felix Muster;03.11.2026;10:00;14:00;20.00;5.3;1.1;5
+```
+
+- Pflichtspalten: `Mitarbeiter`, `Datum`, `Von`, `Bis`
+- Leere oder fehlende Stundensätze und Abzüge werden mit den aktuellen Werten ergänzt
+- Unbekannte Namen werden neu angelegt (dann ist der Stundensatz nötig)
+- Höchstens 1000 Zeilen und 200 KB pro Datei
+
+## Daten und Sicherung
+
+Alle Daten liegen in der SQLite-Datei. Gehören `-wal`- und `-shm`-Dateien dazu, werden sie mitgesichert. Am sichersten ist eine Sicherung, während niemand arbeitet.
+
+Für ein Update die Programmdateien ersetzen; die Datenbank bleibt bestehen. Vorher sichern, und einen allfälligen Ordner `data/` nicht löschen.
+
+## Grenzen und Haftung
+
+- Für **einen** Benutzer gedacht, keine Benutzerverwaltung
+- Keine Berechnung von Ferienzuschlag oder Unfallversicherungsprämien
+- Mindestlöhne werden nicht geprüft
+- Vorbelegt sind die Lohngrenzen 2026 und 2027; weitere Jahre werden in der Verwaltung nachgetragen (sonst gelten die Werte des Vorjahres)
+
+Die App ersetzt keine Beratung. Massgebend sind die Angaben der zuständigen Ausgleichskasse; alle Sätze und Beträge vor der Verwendung prüfen.
+
+## Aufbau
+
+```
+public/      index.php, style.css, theme.js, Favicons
+src/         Datenbank mit Startwerten, Lohnberechnung, Import, Version
+templates/   HTML-Ansichten
+docs/        Bildschirmfotos
+```
+
+## Lizenz
+
+[MIT](LICENSE)
+
+## Verwendete Fremdinhalte
+
+- Icons: [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache-Lizenz 2.0)
+- Schrift: Roboto, wird im Browser von Google Fonts geladen

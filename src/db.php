@@ -1,0 +1,39 @@
+<?php
+declare(strict_types=1);
+// Verbindung, Schema, Startwerte und Abfrage-Helfer
+$file = getenv('ABRECHNUNG_DB') ?: __DIR__ . '/../data/database.sqlite';
+if (!is_dir(dirname($file))) mkdir(dirname($file), 0750, true);
+$db = new PDO('sqlite:' . $file, null, null,
+    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+$db->exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
+
+function q(string $sql, array $p = []): array { global $db; $s = $db->prepare($sql); $s->execute($p); return $s->fetchAll(); }
+
+// Eine neue (leere) Datenbank wird angelegt und einmalig mit Startwerten gefüllt
+$tables = array_column(q("SELECT name FROM sqlite_master WHERE type = 'table'"), 'name');
+if (!in_array('settings', $tables, true)) {
+    $db->beginTransaction();
+    // Beträge und Stundensätze in Rappen
+    $db->exec("
+        CREATE TABLE IF NOT EXISTS employees(id INTEGER PRIMARY KEY, name TEXT NOT NULL,
+            street TEXT NOT NULL DEFAULT '', zip TEXT NOT NULL DEFAULT '', city TEXT NOT NULL DEFAULT '',
+            iban TEXT, rate INTEGER NOT NULL, ahv TEXT NOT NULL DEFAULT '', birthday TEXT NOT NULL DEFAULT '',
+            active INTEGER NOT NULL DEFAULT 1);
+        CREATE TABLE IF NOT EXISTS hours(id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL REFERENCES employees(id),
+            day TEXT NOT NULL, hours REAL NOT NULL, time_from TEXT, time_to TEXT,
+            rate INTEGER, pct_ahv TEXT, pct_alv TEXT, pct_qst TEXT);
+        CREATE TABLE IF NOT EXISTS limits(year INTEGER PRIMARY KEY, person INTEGER NOT NULL, total INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
+    ");
+    foreach ([
+        'AHV/IV/EO' => '5.3', 'ALV' => '1.1', 'Quellensteuer' => '5',
+        'employer_name' => 'Erika Beispiel', 'employer_address' => 'Beispielweg 3, 8000 Musterstadt',
+        'template' => "<h1>Lohnabrechnung {{zeitraum}}</h1>\n\n{{angaben}}\n\n{{tage}}\n\n{{positionen}}",
+    ] as $k => $v) q('INSERT OR IGNORE INTO settings VALUES (?, ?)', [$k, $v]);
+    // Lohngrenzen des vereinfachten Abrechnungsverfahrens
+    q('INSERT OR IGNORE INTO limits VALUES (2026, 2268000, 6048000), (2027, 2304000, 6144000)');
+    q("INSERT INTO employees(name, street, zip, city, iban, rate, ahv, birthday)
+        SELECT 'Felix Muster', 'Musterstrasse 12', '8000', 'Musterstadt', 'CH80 0000 0000 0000 0000 0', 2000, '756.0000.0000.02', '1990-01-01'
+        WHERE NOT EXISTS (SELECT 1 FROM employees)");
+    $db->commit();
+}

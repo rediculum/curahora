@@ -1,0 +1,18 @@
+<?php
+function form(string $a, string $class = ''): string { global $token; return "<form method=post class='$class'><input type=hidden name=t value=$token><input type=hidden name=a value=$a>"; }
+function options(?int $selected = null, bool $former = false): string { global $employees, $emp; $o = ''; $selected ??= (int)($emp['id'] ?? 0);
+    $withHours = $former ? array_column(q('SELECT DISTINCT employee_id FROM hours'), 'employee_id') : [];
+    foreach ($employees as $x) {
+        if (!$x['active'] && $selected != $x['id'] && !in_array($x['id'], $withHours)) continue;
+        $o .= "<option value={$x['id']}" . ($selected == $x['id'] ? ' selected' : '') . '>' . e($x['name']) . ($x['active'] ? '' : ' (ehemalig)') . '</option>';
+    }
+    return $o; }
+// Zwei Auswahllisten: Stunde (00-23) und Viertelstunde (00, 15, 30, 45)
+function time_select(string $name, string $label, string $time): string {
+    [$hour, $minute] = explode(':', $time);
+    $hours = ''; $minutes = '';
+    for ($i = 0; $i < 24; $i++) $hours .= '<option' . ($i === (int)$hour ? ' selected' : '') . '>' . sprintf('%02d', $i) . '</option>';
+    foreach (['00', '15', '30', '45'] as $m) $minutes .= '<option' . ($m === $minute ? ' selected' : '') . ">$m</option>";
+    return "<fieldset class=time><legend>$label</legend><select name={$name}_h aria-label=\"$label Stunde\">$hours</select>"
+        . "<span>:</span><select name={$name}_m aria-label=\"$label Minute\">$minutes</select></fieldset>";
+}

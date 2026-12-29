@@ -1,0 +1,8 @@
+# Daten und Zugangsdaten nie veröffentlichen
+/data/
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.csv
+*.htpasswd
