@@ -26,6 +26,10 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 
 ## Bildschirmfotos
 
+### Eintrag bearbeiten
+
+<img src="docs/eintrag-bearbeiten.png" alt="Fenster zum Bearbeiten oder Löschen eines Einsatzes" width="420">
+
 ### Lohnabrechnung
 
 ![Lohnabrechnung](docs/lohnabrechnung.png)

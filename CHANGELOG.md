@@ -2,6 +2,24 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.3.0 – 29.12.2026
+
+### Neu
+
+- **Wochenplan** unter der Stundenerfassung: die erfassten Einsätze pro Tag, je Person eine Farbe, auf dem Telefon als Liste. Ein Klick auf einen Einsatz öffnet ihn zum Bearbeiten oder Löschen.
+- Totale für die gezeigte Woche und ihren Monat
+
+### Geändert
+
+- Der Wochenplan ersetzt die Monatsliste der erfassten Stunden samt Monatswahl und Filter pro Person.
+- Das Fenster «Eintrag bearbeiten» ist kompakter und hat einen Knopf «Löschen».
+- Auf dem Telefon stehen bei der Stundenerfassung Person und Datum sowie Von und Bis je auf einer Zeile.
+- Die Warnung «Mehr als 8 Stunden pro Woche» ist entfernt. Der NBU-Hinweis in der Verwaltung bleibt.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen. Neu dabei ist `templates/plan.php`.
+
 ## 1.1.0 – 29.12.2026
 
 ### Neu
