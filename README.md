@@ -13,7 +13,7 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 ## Funktionen
 
 - **Zeiterfassung** in Viertelstunden, darunter die Woche als Plan (auf dem Telefon als Liste) mit je einer Farbe pro Person und den Totalen für Woche und Monat; ein Klick auf einen Einsatz öffnet ihn zum Bearbeiten oder Löschen
-- **Lohnabrechnung** auf einer A4-Seite, Druck oder PDF über den Browser
+- **Lohnabrechnung** auf einer A4-Seite, Druck oder PDF über den Browser, mit Pfeilen zum Monatsblättern
 - **QR zum Bezahlen**: Swiss QR Code mit IBAN, Nettolohn und Mitteilung zum Scannen mit der Banking-App (braucht IBAN, PLZ und Ort der Person)
 - **NBU-Abzug** (Nichtberufsunfallversicherung) pro Person ein- und ausschaltbar, mit Hinweis, sobald die Schwelle von 8 Wochenstunden erreicht ist (Durchschnitt oder Mehrheit der Wochen der letzten 3 bzw. 12 Monate). Der Prämiensatz wird in der Verwaltung eingetragen
 - **Jahresübersicht** je Person und total; am Bildschirm zusätzlich «Noch verfügbar» bis zu den Lohngrenzen (Franken und Stunden), im Ausdruck ohne Grenzen
@@ -178,7 +178,9 @@ docs/        Bildschirmfotos
 
 ## Lizenz
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE): Curahora ist kostenlos für nicht kommerzielle Zwecke. Nutzen, ändern und weitergeben ist dafür erlaubt; verkaufen oder geschäftlich nutzen nicht. Massgebend ist der Lizenztext.
+
+Die Versionen bis 1.4.0 wurden unter der MIT-Lizenz veröffentlicht und bleiben es.
 
 ## Verwendete Fremdinhalte
 

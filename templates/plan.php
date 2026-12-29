@@ -43,7 +43,7 @@ $range = ($monday->format('Y-m') === $sunday->format('Y-m') ? $monday->format('j
 $step = fn(string $weeks, string $arrow, string $label): string => '<a class="step" href="?p=time&amp;week=' . $monday->modify($weeks)->format('Y-m-d')
     . '" title="' . $label . '" aria-label="' . $label . '">' . icon($arrow) . '</a>';
 ?>
-<div class="weeknav"><?= $step('-1 week', 'chevron-left', 'Vorherige Woche') ?><strong>KW <?= (int)$monday->format('W') ?> · <?= $range ?></strong><?= $step('+1 week', 'chevron-right', 'Nächste Woche') ?></div>
+<div class="weeknav"><?= $step('-1 week', 'chevron-left', 'Vorherige Woche') ?><strong>KW <?= (int)$monday->format('W') ?> · <?= $range ?></strong><?= $step('+1 week', 'chevron-right', 'Nächste Woche') ?><a class="step today" href="?p=time" title="Zur aktuellen Woche">Heute</a></div>
 
 <div class="plan" style="--hours:<?= $last - $first ?>">
 <div class="plan-times"><div class="plan-head"></div><div class="plan-body"><?php for ($h = $first; $h < $last; $h++): ?><span><?= sprintf('%02d:00', $h) ?></span><?php endfor ?></div></div>

@@ -11,11 +11,14 @@ function iban_ok(string $iban): bool {
     return $mod === 1;
 }
 
+function short_month(string $month): string {
+    return ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'][(int)substr($month, 5, 2) - 1];
+}
+
 // Mitteilung, z. B. «Betreuung Erika Beispiel Dez. 26»
 function payment_message(string $month): string {
     global $set;
-    $short = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'][(int)substr($month, 5, 2) - 1];
-    return implode(' ', array_filter(['Betreuung', trim($set['employer_name'] ?? ''), $short, substr($month, 2, 2)], 'strlen'));
+    return implode(' ', array_filter(['Betreuung', trim($set['employer_name'] ?? ''), short_month($month), substr($month, 2, 2)], 'strlen'));
 }
 
 // Angaben der Zahlung; ['error' => …], wenn die Bank sie nicht annehmen würde

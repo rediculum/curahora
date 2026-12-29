@@ -85,3 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const tip = heat.parentNode.querySelector('.tip');
     svg.addEventListener('click', e => { if (e.target.dataset.tip) tip.textContent = e.target.dataset.tip; });
 });
+
+// Lohnabrechnung: Antippen des Monats öffnet die Auswahl
+document.addEventListener('DOMContentLoaded', () => {
+    const input = document.querySelector('.paynav input[type=month]');
+    input?.addEventListener('click', () => { try { input.showPicker(); } catch (e) {} });
+});

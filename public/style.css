@@ -111,8 +111,8 @@ input,select,textarea{transition:border-color .15s,box-shadow .15s}
 input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
 nav a,#theme,#menu-toggle,.actions a.edit,.actions button.del{transition:background-color .15s,color .15s,border-color .15s,transform .15s,opacity .15s}
-form>button:not(.del),p>button{background:linear-gradient(135deg,#3b82f6,#1d4ed8);transition:transform .15s,box-shadow .15s,filter .15s}
-form>button:not(.del):hover,p>button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgb(37 99 235/.4);filter:brightness(1.08)}
+form>button:not(.del),p>button,.payactions>button{background:linear-gradient(135deg,#3b82f6,#1d4ed8);transition:transform .15s,box-shadow .15s,filter .15s}
+form>button:not(.del):hover,p>button:hover,.payactions>button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgb(37 99 235/.4);filter:brightness(1.08)}
 .actions a.edit:hover,.actions button.del:hover{transform:translateY(-2px)}
 button:active,form>button:active,p>button:active{transform:scale(.97)}
 .badge{transition:transform .25s}
@@ -486,7 +486,38 @@ html .newhours>button{grid-column:1/-1;width:100%}}
 #delete-entry{display:none}
 @media screen and (max-width:360px){#hours-dialog .dialog-form{padding-left:.8rem;padding-right:.8rem}#hours-dialog .buttons{gap:.35rem}#hours-dialog .buttons button{padding-left:.4rem;padding-right:.4rem;font-size:.9rem}#hours-dialog .who-row input[type=date]{padding-left:.4rem;padding-right:.2rem;font-size:.9rem}}
 /* QR-Code zum Bezahlen, immer schwarz auf weiss */
-.printrow{gap:.6rem}
 #qr-dialog{width:min(24rem,calc(100vw - 1.5rem))}
 svg.qr{display:block;width:100%;max-width:17rem;height:auto;margin:0 auto;border-radius:8px}
 #qr-title:focus{outline:none}
+/* Lohnabrechnung: Person und Monat mit Pfeilen auf einer Zeile */
+form.paynav{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:.8rem}
+html form.paynav select{flex:0 1 18rem;width:auto;min-width:0;height:2.75rem;box-sizing:border-box;text-overflow:ellipsis}
+.paynav .months{display:flex;align-items:center;gap:.4rem}
+.paynav .month{display:block;position:relative;width:14rem}
+html form.paynav input[type=month]{display:block;width:100%;min-width:0;height:2.75rem;box-sizing:border-box}
+.paynav .month>span{display:none}
+.paynav a.step{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;background:var(--bg);border:1px solid var(--line);border-radius:9px;color:inherit}
+.paynav a.step svg{width:1.4rem;height:1.4rem;fill:currentColor}
+.paynav a.step:hover{border-color:var(--accent)}
+@media screen and (max-width:700px){
+html form.paynav{gap:.4rem;padding:.6rem}
+html form.paynav select{flex:1 1 0;width:0;padding-left:.5rem;padding-right:.2rem}
+.paynav .months{flex:none;gap:.25rem}
+.paynav a.step{width:2.3rem}
+.paynav .month{width:5.4rem}
+.paynav .month>span{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-radius:9px;white-space:nowrap;pointer-events:none}
+html form.paynav input[type=month]{opacity:0}
+.paynav .month:focus-within>span{border-color:var(--accent)}
+}
+/* Zahlen und Drucken rechts im Filterfeld, wie bei der Statistik */
+html form.paynav{flex-wrap:wrap}
+.paynav .payactions{display:flex;gap:.6rem;margin-left:auto}
+.payactions>button{height:2.75rem}
+.payactions>button.printbtn{display:grid;place-items:center;width:2.75rem;padding:0}
+@media screen and (max-width:700px){.paynav .payactions{flex:1 0 100%}.payactions>button:first-child{flex:1}}
+/* Stunden erfassen und Statistik erscheinen ohne Einblenden */
+body>form.newhours,body>h1:has(~form.newhours),body>form.statsfilter,body>h1:has(~form.statsfilter){animation:none}
+/* «Heute» führt zur aktuellen Woche zurück */
+.weeknav a.step.today{width:auto;padding:0 .9rem;text-decoration:none;font-weight:600}
+.weeknav a.step:hover{border-color:var(--accent)}
+@media screen and (max-width:700px){.weeknav{gap:.4rem}.weeknav a.step{width:2.4rem}.weeknav a.step.today{width:auto;padding:0 .6rem}.weeknav strong{min-width:0}}

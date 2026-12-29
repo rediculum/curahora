@@ -2,6 +2,27 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.5.0 – 29.12.2026
+
+### Lizenz
+
+- Ab dieser Version gilt die [PolyForm Noncommercial License 1.0.0](LICENSE) statt MIT: Curahora darf für nicht kommerzielle Zwecke frei genutzt, geändert und weitergegeben, aber nicht verkauft oder geschäftlich genutzt werden. Die Versionen bis 1.4.0 bleiben unter MIT.
+
+### Neu
+
+- Pfeile zum Blättern durch die Monate in der Lohnabrechnung
+- Knopf «Heute» in der Wochenübersicht, der zur aktuellen Woche zurückführt
+
+### Geändert
+
+- Person und Monat stehen in der Lohnabrechnung auch auf dem Telefon in einer Zeile; die Namensauswahl ist schmaler.
+- «QR zum Bezahlen» und Drucken stehen im Filterfeld der Lohnabrechnung.
+- «Stunden erfassen» und die Statistik erscheinen ohne Einblendeffekt.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen.
+
 ## 1.4.0 – 29.12.2026
 
 ### Neu
