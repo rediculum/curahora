@@ -2,6 +2,18 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.4.0 – 29.12.2026
+
+### Neu
+
+- **QR zum Bezahlen** in der Lohnabrechnung: ein Swiss QR Code mit IBAN, Nettolohn und der Mitteilung «Betreuung [Arbeitgeber] [Monat] [Jahr]», zum Scannen mit der Banking-App
+- Hinweis statt Code, wenn IBAN, PLZ oder Ort fehlen, die Prüfziffer nicht stimmt oder eine QR-IBAN erfasst ist
+- Der Code entsteht in der App selbst, ohne externe Bibliothek oder Dienst.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen. Neu dabei ist `src/qr.php`.
+
 ## 1.3.0 – 29.12.2026
 
 ### Neu

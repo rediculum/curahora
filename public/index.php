@@ -5,6 +5,7 @@ require __DIR__ . '/../src/version.php';
 require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/payroll.php';
 require __DIR__ . '/../src/import.php';
+require __DIR__ . '/../src/qr.php';
 
 // Prüfziffer der AHV-Nummer (EAN-13): Ziffern abwechselnd mit 1 und 3 gewichten
 function ahv_ok(string $n): bool {

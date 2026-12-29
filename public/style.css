@@ -485,3 +485,8 @@ html .newhours>button{grid-column:1/-1;width:100%}}
 /* Das versteckte Lösch-Formular darf trotz der Formular-Stile nicht erscheinen */
 #delete-entry{display:none}
 @media screen and (max-width:360px){#hours-dialog .dialog-form{padding-left:.8rem;padding-right:.8rem}#hours-dialog .buttons{gap:.35rem}#hours-dialog .buttons button{padding-left:.4rem;padding-right:.4rem;font-size:.9rem}#hours-dialog .who-row input[type=date]{padding-left:.4rem;padding-right:.2rem;font-size:.9rem}}
+/* QR-Code zum Bezahlen, immer schwarz auf weiss */
+.printrow{gap:.6rem}
+#qr-dialog{width:min(24rem,calc(100vw - 1.5rem))}
+svg.qr{display:block;width:100%;max-width:17rem;height:auto;margin:0 auto;border-radius:8px}
+#qr-title:focus{outline:none}

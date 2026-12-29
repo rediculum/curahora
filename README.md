@@ -14,6 +14,7 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 
 - **Zeiterfassung** in Viertelstunden, darunter die Woche als Plan (auf dem Telefon als Liste) mit je einer Farbe pro Person und den Totalen für Woche und Monat; ein Klick auf einen Einsatz öffnet ihn zum Bearbeiten oder Löschen
 - **Lohnabrechnung** auf einer A4-Seite, Druck oder PDF über den Browser
+- **QR zum Bezahlen**: Swiss QR Code mit IBAN, Nettolohn und Mitteilung zum Scannen mit der Banking-App (braucht IBAN, PLZ und Ort der Person)
 - **NBU-Abzug** (Nichtberufsunfallversicherung) pro Person ein- und ausschaltbar, mit Hinweis, sobald die Schwelle von 8 Wochenstunden erreicht ist (Durchschnitt oder Mehrheit der Wochen der letzten 3 bzw. 12 Monate). Der Prämiensatz wird in der Verwaltung eingetragen
 - **Jahresübersicht** je Person und total; am Bildschirm zusätzlich «Noch verfügbar» bis zu den Lohngrenzen (Franken und Stunden), im Ausdruck ohne Grenzen
 - **Statistik** mit Anteilen je Person, Stunden pro Monat samt Vorjahr, Heatmap über das Jahr und betreuten Wochentagen; Druck oder PDF über den Browser
@@ -33,6 +34,10 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 ### Lohnabrechnung
 
 ![Lohnabrechnung](docs/lohnabrechnung.png)
+
+### Lohn mit QR-Code bezahlen
+
+<img src="docs/qr-zahlung.png" alt="Fenster mit QR-Code für die Lohnzahlung" width="360">
 
 ### Jahresübersicht
 
@@ -166,7 +171,7 @@ Die App ersetzt keine Beratung. Massgebend sind die Angaben der zuständigen Aus
 
 ```
 public/      index.php, style.css, theme.js, Favicons
-src/         Datenbank mit Startwerten, Lohnberechnung, Import, Version
+src/         Datenbank mit Startwerten, Lohnberechnung, QR-Code, Import, Version
 templates/   HTML-Ansichten
 docs/        Bildschirmfotos
 ```
