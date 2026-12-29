@@ -53,7 +53,8 @@ $employer = implode(', ', array_filter([$set['employer_name'], $set['employer_ad
 ?>
 <style>@media print{@page{size:A4;margin:8mm 15mm}}</style>
 <h1><span class="badge"><?= icon('calendar-month') ?></span>Jahresübersicht</h1>
-<form><input type=hidden name=p value=year><label>Jahr <select name=year onchange="this.form.submit()"><?php foreach ($years as $y): ?><option<?= $y == $year ? ' selected' : '' ?>><?= e($y) ?></option><?php endforeach ?></select></label></form>
+<form class="statsfilter"><input type=hidden name=p value=year><label>Jahr <select name=year onchange="this.form.submit()"><?php foreach ($years as $y): ?><option<?= $y == $year ? ' selected' : '' ?>><?= e($y) ?></option><?php endforeach ?></select></label>
+<?php if ($data): ?><button type="button" class="printbtn" onclick="window.print()" title="Drucken / als PDF speichern" aria-label="Drucken / als PDF speichern"><?= icon('printer') ?></button><?php endif ?></form>
 <?php if (!$data): ?><p>Für <?= e($year) ?> sind keine Stunden erfasst.</p><?php else: ?>
 <?php if ((int)$year > (int)$used['year']): ?><p class="limit-hint" role="status">⚠ Für <?= e($year) ?> sind keine Lohngrenzen erfasst, es gelten die von <?= $used['year'] ?>. <a href="?p=admin">In der Verwaltung nachtragen</a></p><?php endif ?>
 <?php $yearTotal = $sum(array_map($sum, $data))[0]; $free = (int)$used['total'] - $yearTotal; ?>
@@ -66,7 +67,6 @@ endforeach;
 echo str_replace('<li class="', '<li class="all ', $meter('Alle zusammen', $yearTotal, (int)$used['total'])) ?>
 </ul>
 </div>
-<div class="printrow"><button type="button" class="printbtn" onclick="window.print()" title="Drucken / als PDF speichern" aria-label="Drucken / als PDF speichern"><?= icon('printer') ?></button></div>
 <div class="sheet year<?= $withNbu ? ' nbu' : '' ?>">
 <div class="year-title"><h2>Jahresübersicht – Lohndeklaration für vereinfachtes Abrechnungsverfahren</h2><span><?= e($year) ?></span></div>
 <p class="year-sub"><span><?php if ($employer !== ''): ?>Arbeitgeber: <?= e($employer) ?><?php endif ?></span><span class="rates">Beträge in CHF<?php foreach ($rates as $r): if ($r === 'NBU' && !$withNbu) continue; ?> · <?= e($r) ?> <?= e(percent($r, $year)) ?> %<?php endforeach ?></span></p>
