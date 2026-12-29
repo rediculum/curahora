@@ -17,7 +17,7 @@ $sample = "\xEF\xBB\xBFMitarbeiter;Datum;Von;Bis;Stundensatz;AHV;ALV;Quellensteu
 <ol>
 <li>Erste Zeile: <code>Mitarbeiter;Datum;Von;Bis;Stundensatz;AHV;ALV;Quellensteuer</code></li>
 <li>Darunter eine Zeile pro Einsatz. Datum als <code>03.11.2026</code>, Zeiten als <code>10:00</code> (Viertelstunden), Prozentsätze ohne %-Zeichen.</li>
-<li>Stundensatz und Abzüge dürfen leer bleiben; dann gelten die aktuellen Werte.</li>
+<li>Stundensatz und Abzüge dürfen leer bleiben; dann gelten die aktuellen Werte. Eine Spalte <code>NBU</code> ist freiwillig.</li>
 <li>Speichern als «CSV UTF-8».</li>
 </ol>
 <p><a href="data:text/csv;charset=utf-8,<?= rawurlencode($sample) ?>" download="import-vorlage.csv">Beispieldatei herunterladen</a></p>

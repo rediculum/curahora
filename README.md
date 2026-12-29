@@ -16,6 +16,7 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 - **Erfasste Stunden** mit farblich getrennten Kalenderwochen, Filter pro Person, Monatspfeilen und Total (Stunden und Bruttolohn)
 - **Warnung** unter der Liste, wenn jemand mehr als 8 Stunden in einer Woche arbeitet
 - **Lohnabrechnung** auf einer A4-Seite, Druck oder PDF über den Browser
+- **NBU-Abzug** (Nichtberufsunfallversicherung) pro Person ein- und ausschaltbar, mit Hinweis, sobald die Schwelle von 8 Wochenstunden erreicht ist (Durchschnitt oder Mehrheit der Wochen der letzten 3 bzw. 12 Monate). Der Prämiensatz wird in der Verwaltung eingetragen
 - **Jahresübersicht** je Person und total; am Bildschirm zusätzlich «Noch verfügbar» bis zu den Lohngrenzen (Franken und Stunden), im Ausdruck ohne Grenzen
 - **Statistik** mit Anteilen je Person, Stunden pro Monat samt Vorjahr, Heatmap über das Jahr und betreuten Wochentagen; Druck oder PDF über den Browser
 - **Verwaltung** von Mitarbeitenden, Abzugssätzen, Lohngrenzen, Arbeitgeber und Abrechnungsvorlage
@@ -121,7 +122,7 @@ Zusätzlich empfiehlt sich, den Zugriff auf Heimnetz oder VPN zu beschränken.
 ## Erste Schritte
 
 1. In der **Verwaltung** Arbeitgeber und Mitarbeitende erfassen, die Beispielpersonen ersetzen.
-2. **Abzugssätze und Lohngrenzen prüfen.** Die Quellensteuer ist mit 5 % vorbelegt; die Lohngrenzen werden in der Verwaltung je Jahr erfasst.
+2. **Abzugssätze und Lohngrenzen prüfen.** Die Quellensteuer ist mit 5 % vorbelegt, der NBU-Satz mit 1.432 % (den Satz der eigenen Unfallversicherung eintragen); die Lohngrenzen werden in der Verwaltung je Jahr erfasst.
 3. Unter **Zeiterfassung** die Einsätze eintragen.
 4. Unter **Lohnabrechnung** Person und Monat wählen und drucken.
 
@@ -136,6 +137,7 @@ Felix Muster;03.11.2026;10:00;14:00;20.00;5.3;1.1;5
 
 - Pflichtspalten: `Mitarbeiter`, `Datum`, `Von`, `Bis`
 - Leere oder fehlende Stundensätze und Abzüge werden mit den aktuellen Werten ergänzt
+- Optionale Spalte `NBU`; ohne sie gilt die Einstellung der Person
 - Unbekannte Namen werden neu angelegt (dann ist der Stundensatz nötig)
 - Höchstens 1000 Zeilen und 200 KB pro Datei
 
@@ -148,7 +150,7 @@ Für ein Update die Programmdateien ersetzen; die Datenbank bleibt bestehen. Vor
 ## Grenzen und Haftung
 
 - Für **einen** Benutzer gedacht, keine Benutzerverwaltung
-- Keine Berechnung von Ferienzuschlag oder Unfallversicherungsprämien
+- Keine Berechnung von Ferienzuschlag; die Prämie der Berufsunfallversicherung (Sache des Arbeitgebers) wird nicht berechnet
 - Mindestlöhne werden nicht geprüft
 - Vorbelegt sind die Lohngrenzen 2026 und 2027; weitere Jahre werden in der Verwaltung nachgetragen (sonst gelten die Werte des Vorjahres)
 

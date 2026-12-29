@@ -31,7 +31,7 @@ foreach ($rows as $r) {
     $sumHours[$r['id']] = ($sumHours[$r['id']] ?? 0) + $r['hours'];
 }
 $people = array_values(array_filter($employees, fn($x) => isset($count[$x['id']])));
-$gross = []; $parts = [0, 0, 0, 0, 0];
+$gross = []; $parts = [0, 0, 0, 0, 0, 0];
 foreach ($people as $x) foreach (array_unique(array_map(fn($r) => substr($r['day'], 0, 7), array_filter($rows, fn($r) => $r['id'] == $x['id']))) as $m) {
     $values = array_column(payroll($x, $m), 1);
     $gross[$x['id']] = ($gross[$x['id']] ?? 0) + $values[0];
@@ -81,7 +81,7 @@ $period = $range ? month_name("$year-$range") . ' ' . $year : "Jahr $year"; ?>
 <div class="tiles"><?php
     echo $tile('Einsätze', (string)$entries, [...($range ? [] : ['Ø ' . $num($entries / $months) . ' pro Monat']), 'Ø ' . $num($entries / $weeks) . ' pro Woche']);
     echo $tile('Stunden', $short($hoursTotal), ['Ø ' . $num($hoursTotal / $entries) . ' h pro Einsatz', 'Ø ' . $num($hoursTotal / $weeks) . ' h pro Woche']);
-    echo $tile('Bruttolohn', 'CHF ' . $francs($grossTotal), ['Netto CHF ' . $francs($parts[4])]);
+    echo $tile('Bruttolohn', 'CHF ' . $francs($grossTotal), ['Netto CHF ' . $francs($parts[5])]);
     // Hochrechnung nur für das laufende Jahr
     if (!$range && $year === date('Y')) {
         $sofar = 0;
@@ -89,7 +89,7 @@ $period = $range ? month_name("$year-$range") . ' ' . $year : "Jahr $year"; ?>
         $limits = q('SELECT * FROM limits ORDER BY year'); $used = $limits[0];
         foreach ($limits as $l) if ($l['year'] <= (int)$year) $used = $l;
         echo $tile('Hochrechnung', 'CHF ' . $francs($sofar / (date('z') + 1) * (365 + date('L'))), ['bis Jahresende', 'Grenze ' . $francs($used['total'])]);
-    } else echo $tile('Abzüge', 'CHF ' . $francs($grossTotal - $parts[4]), [$num($grossTotal ? ($grossTotal - $parts[4]) / $grossTotal * 100 : 0) . ' % vom Bruttolohn']);
+    } else echo $tile('Abzüge', 'CHF ' . $francs($grossTotal - $parts[5]), [$num($grossTotal ? ($grossTotal - $parts[5]) / $grossTotal * 100 : 0) . ' % vom Bruttolohn']);
 ?></div>
 <div class="pair">
 <div class="card"><h2>Anteil Einsätze</h2><?= $donut($count, 'Einsätze', fn($v) => (string)$v, true) ?></div>
@@ -126,7 +126,7 @@ $width = 26 + intdiv($i + $offset + 6, 7) * 16; ?>
 <p class="keys end"><span class="tip" aria-live="polite"></span><?php foreach (['none' => 'kein Einsatz', 'h1' => 'bis 2 h', 'h2' => 'bis 4 h', 'h3' => 'bis 6 h', 'h4' => 'über 6 h'] as $class => $label): ?><span><i class="<?= $class ?>"></i><?= $label ?></span><?php endforeach ?></p></div>
 <?php if ($rows):
     $net = $grossTotal ?: 1;
-    $pay = [['Netto', $parts[4]]]; foreach (PCT_COLUMNS as $r => $col) $pay[] = [$r, $parts[count($pay)]]; ?>
+    $pay = [['Netto', $parts[5]]]; foreach (array_keys(PCT_COLUMNS) as $i => $r) if ($r !== 'NBU' || $parts[$i + 1]) $pay[] = [$r, $parts[$i + 1]]; ?>
 <div class="pair">
 <div class="card"><h2>Lohnaufteilung</h2><?= $bars(array_map(fn($p) => [$p[0], $p[1], 'CHF ' . $francs($p[1]) . ' <small>· ' . $num($p[1] / $net * 100) . ' %</small>', 'var(--s0)'], $pay)) ?></div>
 <?php // Betreute Tage je Wochentag im Verhältnis zu allen Tagen dieses Wochentags im Zeitraum (laufender: bis heute).

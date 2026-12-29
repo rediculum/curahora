@@ -1,3 +1,3 @@
 <?php
-// Bei jeder Änderung erhöhen (0.1, 0.2, … 0.9, 0.10). 1.0 erst nach ausdrücklicher Freigabe.
-const APP_VERSION = '1.0';
+// Versionsnummer nach Semantic Versioning; erscheint in der Fusszeile und hängt an Stylesheet und Icons
+const APP_VERSION = '1.1.0';

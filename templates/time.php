@@ -59,7 +59,7 @@ if ($warnings): ?>
 <label>Datum <input type=date name=day value="<?= e($edit['day']) ?>" required></label>
 <div class="times-row"><?= time_select('from', 'Von', $edit['time_from'] ?? '10:00') ?><?= time_select('to', 'Bis', $edit['time_to'] ?? '14:00') ?></div>
 <label class="rate">Stundensatz <input type=tel name=rate inputmode=decimal pattern="[0-9]+([.,][0-9]{1,2})?" title="Zahl mit höchstens 2 Nachkommastellen" value="<?= number_format((int)$edit['rate'] / 100, 2, '.', '') ?>"></label>
-<label class="refresh" title="Erfasst: AHV/IV/EO <?= e($edit['pct_ahv']) ?> %, ALV <?= e($edit['pct_alv']) ?> %, Quellensteuer <?= e($edit['pct_qst']) ?> %"><input type=checkbox name=refresh value=1> Aktuelle Abzugssätze übernehmen</label>
+<label class="refresh" title="Erfasst: AHV/IV/EO <?= e($edit['pct_ahv']) ?> %, ALV <?= e($edit['pct_alv']) ?> %, Quellensteuer <?= e($edit['pct_qst']) ?> %, NBU <?= e($edit['pct_nbu']) ?> %"><input type=checkbox name=refresh value=1> Aktuelle Abzugssätze übernehmen</label>
 <div class="buttons"><button type="button" class="cancel" data-close>Abbrechen</button><button>Änderungen speichern</button></div>
 </form>
 </dialog>

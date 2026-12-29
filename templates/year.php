@@ -6,18 +6,23 @@ $default = date('n') === '1' ? (string)(date('Y') - 1) : date('Y');
 $year = preg_match('/^\d{4}$/', $_GET['year'] ?? '') ? $_GET['year'] : $default;
 $years = array_unique([...$years, $default, $year]); rsort($years);
 
-// Spalten: Bruttolohn, AHV/IV/EO, ALV, Quellensteuer, Nettolohn
+// Spalten: Bruttolohn, AHV/IV/EO, ALV, Quellensteuer, NBU, Nettolohn (NBU nur, wenn im Jahr abgezogen)
 $data = [];
 foreach (q('SELECT DISTINCT employee_id id, substr(day,6,2) m FROM hours WHERE substr(day,1,4)=? ORDER BY m', [$year]) as $r) {
     foreach ($employees as $x) if ($x['id'] == $r['id']) $data[$x['id']][(int)$r['m']] = array_column(payroll($x, "$year-{$r['m']}"), 1);
 }
 $sum = function (array $rows): array {
-    $total = [0, 0, 0, 0, 0];
+    $total = [0, 0, 0, 0, 0, 0];
     foreach ($rows as $row) foreach ($row as $i => $v) $total[$i] += $v;
     return $total;
 };
-$cells = fn(?array $row): string => $row === null ? str_repeat('<td>–', 5) : implode('', array_map(fn($v) => '<td>' . chf((int)$v), $row));
-$head = '<th>Brutto<th>AHV/IV/EO<th>ALV<th title="Quellensteuer">QSt<th>Netto';
+$withNbu = $sum(array_map($sum, $data))[4] != 0;
+$cells = function (?array $row) use ($withNbu): string {
+    $row ??= array_fill(0, 6, null);
+    if (!$withNbu) unset($row[4]);
+    return implode('', array_map(fn($v) => $v === null ? '<td>–' : '<td>' . chf((int)$v), $row));
+};
+$head = '<th>Brutto<th>AHV/IV/EO<th>ALV<th title="Quellensteuer">QSt' . ($withNbu ? '<th title="Nichtberufsunfallversicherung">NBU' : '') . '<th>Netto';
 // Lohngrenzen des vereinfachten Abrechnungsverfahrens, verglichen mit dem Bruttolohn (Beträge in Rappen)
 // Es gelten die Werte des gewählten Jahres, sonst die des letzten erfassten Jahres davor (bzw. des ersten)
 $limits = q('SELECT * FROM limits ORDER BY year');
@@ -60,9 +65,9 @@ echo str_replace('<li class="', '<li class="all ', $meter('Alle zusammen', $year
 </ul>
 </div>
 <div class="printrow"><button type="button" class="printbtn" onclick="window.print()" title="Drucken / als PDF speichern" aria-label="Drucken / als PDF speichern"><?= icon('printer') ?></button></div>
-<div class="sheet year">
+<div class="sheet year<?= $withNbu ? ' nbu' : '' ?>">
 <div class="year-title"><h2>Jahresübersicht – Lohndeklaration für vereinfachtes Abrechnungsverfahren</h2><span><?= e($year) ?></span></div>
-<p class="year-sub"><span><?php if ($employer !== ''): ?>Arbeitgeber: <?= e($employer) ?><?php endif ?></span><span class="rates">Beträge in CHF<?php foreach ($rates as $r): ?> · <?= e($r) ?> <?= e(percent($r, $year)) ?> %<?php endforeach ?></span></p>
+<p class="year-sub"><span><?php if ($employer !== ''): ?>Arbeitgeber: <?= e($employer) ?><?php endif ?></span><span class="rates">Beträge in CHF<?php foreach ($rates as $r): if ($r === 'NBU' && !$withNbu) continue; ?> · <?= e($r) ?> <?= e(percent($r, $year)) ?> %<?php endforeach ?></span></p>
 <?php foreach ($employees as $x): if (!isset($data[$x['id']])) continue; ?>
 <section>
 <div class="year-person"><h3><?= e($x['name']) ?><?= $x['active'] ? '' : ' (ehemalig)' ?> <small><?= e(implode(', ', array_filter([$x['street'], trim("{$x['zip']} {$x['city']}")], 'strlen'))) ?></small></h3><span>AHV <?= e($x['ahv'] ?: '–') ?> · geb. <?= $x['birthday'] ? e(date('d.m.Y', strtotime($x['birthday']))) : '–' ?></span></div>

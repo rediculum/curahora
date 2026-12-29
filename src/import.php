@@ -3,7 +3,7 @@ declare(strict_types=1);
 // CSV-Import von Einsätzen: Datei lesen, Zeilen prüfen, speichern
 
 const IMPORT_COLUMNS = ['mitarbeiter' => 'name', 'datum' => 'day', 'von' => 'from', 'bis' => 'to',
-    'stundensatz' => 'rate', 'ahv' => 'pct_ahv', 'ahv/iv/eo' => 'pct_ahv', 'alv' => 'pct_alv', 'quellensteuer' => 'pct_qst'];
+    'stundensatz' => 'rate', 'ahv' => 'pct_ahv', 'ahv/iv/eo' => 'pct_ahv', 'alv' => 'pct_alv', 'quellensteuer' => 'pct_qst', 'nbu' => 'pct_nbu'];
 const IMPORT_MAX = 1000;
 
 function lower(string $s): string {
@@ -58,7 +58,7 @@ function import_check(array $rows): array {
     global $set;
     $known = [];
     // Aktive Mitarbeitende haben Vorrang vor gelöschten mit gleichem Namen
-    foreach (q('SELECT id, name, rate FROM employees ORDER BY active DESC, id') as $x) $known[lower($x['name'])] ??= $x;
+    foreach (q('SELECT id, name, rate, nbu FROM employees ORDER BY active DESC, id') as $x) $known[lower($x['name'])] ??= $x;
     $seen = [];
     foreach (q('SELECT employee_id, day, time_from, time_to FROM hours') as $h) if ($h['time_from'])
         $seen[$h['employee_id'] . '|' . $h['day']][] = [$h['time_from'], $h['time_to']];
@@ -81,7 +81,7 @@ function import_check(array $rows): array {
         else $errors[] = 'Stundensatz fehlt';
         $pct = [];
         foreach (PCT_COLUMNS as $label => $col) {
-            if (($r[$col] ?? '') === '') { $pct[$col] = $set[$label]; continue; }
+            if (($r[$col] ?? '') === '') { $pct[$col] = $label === 'NBU' && empty($x['nbu']) ? '0' : $set[$label]; continue; }
             $n = import_number($r[$col], 3);
             if ($n === null || $n > 100) $errors[] = "$label ungültig"; else $pct[$col] = (string)$n;
         }
@@ -132,8 +132,8 @@ function import_save(array $rows): int {
             q("INSERT INTO employees(name,street,zip,city,iban,rate,ahv,birthday) VALUES(?,'','','','',?,'','')", [$r['name'], $r['rate']]);
             $id = $new[lower($r['name'])] = (int)$db->lastInsertId();
         }
-        q('INSERT INTO hours(employee_id,day,hours,time_from,time_to,rate,pct_ahv,pct_alv,pct_qst) VALUES(?,?,?,?,?,?,?,?,?)',
-            [$id, $r['day'], import_hours($r), $r['from'], $r['to'], $r['rate'], $r['pct']['pct_ahv'], $r['pct']['pct_alv'], $r['pct']['pct_qst']]);
+        q('INSERT INTO hours(employee_id,day,hours,time_from,time_to,rate,pct_ahv,pct_alv,pct_qst,pct_nbu) VALUES(?,?,?,?,?,?,?,?,?,?)',
+            [$id, $r['day'], import_hours($r), $r['from'], $r['to'], $r['rate'], $r['pct']['pct_ahv'], $r['pct']['pct_alv'], $r['pct']['pct_qst'], $r['pct']['pct_nbu']]);
         $count++;
     }
     $db->commit();

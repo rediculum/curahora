@@ -22,6 +22,7 @@ foreach ($list as $x): ?>
     'Strasse' => $x['street'], 'PLZ / Ort' => trim("{$x['zip']} {$x['city']}"), 'IBAN' => $x['iban'],
     'Stundensatz' => 'CHF ' . chf((int)$x['rate']) . '/h', 'AHV-Nummer' => $x['ahv'],
     'Geburtsdatum' => $x['birthday'] ? date('d.m.Y', strtotime($x['birthday'])) : '',
+    'NBU-Abzug' => $x['nbu'] ? 'ja' : 'nein',
 ] as $label => $value): ?><dt><?= $label ?><dd><?= $value === '' ? '–' : e($value) ?><?php endforeach ?></dl>
 <div class="buttons"><button data-close>Schliessen</button></div>
 </form>
@@ -40,15 +41,20 @@ foreach ($list as $x): ?>
 <label>AHV-Nummer <input type=tel name=ahv inputmode=numeric placeholder="756.XXXX.XXXX.XX" pattern="\s*756[. ]?[0-9]{4}[. ]?[0-9]{4}[. ]?[0-9]{2}\s*" title="756 und weitere 10 Ziffern" value="<?= e($val('ahv')) ?>"></label>
 <label>Geburtsdatum <input type=date name=birthday min="1900-01-01" max="<?= date('Y-m-d') ?>" value="<?= e($val('birthday')) ?>"></label>
 <label>Stundensatz <input type=tel name=rate inputmode=decimal pattern="[0-9]+([.,][0-9]{1,2})?" title="Zahl mit höchstens 2 Nachkommastellen" value="<?= e($val('rate')) ?>" required></label>
+<label class="check"><input type=checkbox name=nbu value=1<?= ($old ? !empty($old['nbu']) : !empty($edit['nbu'])) ? ' checked' : '' ?>> NBU vom Lohn abziehen</label>
+<?php if ($edit && ($status = nbu_status((int)$edit['id']))['periods']): ?><small class="nbu-info"><?php foreach ($status['periods'] as $months => $p): ?>Letzte <?= $months ?> Monate: Ø <?= number_format($p['average'], 1) ?> h/Woche, <?= $p['long'] ?> von <?= $p['weeks'] ?> Wochen ab 8 h<br><?php endforeach ?><b><?= $status['liable'] ? 'NBU-pflichtig' : 'Unter der NBU-Schwelle' ?></b></small><?php endif ?>
 <div class="buttons"><button type="button" class="cancel" data-close>Abbrechen</button><button><?= $edit ? 'Änderungen speichern' : 'Hinzufügen' ?></button></div>
 </form>
 </dialog>
 <h1><span class="badge"><?= icon('percent') ?></span>Abzüge</h1>
 <?php if (isset($_SESSION['settings_error'])): ?><p role="alert"><?= e($_SESSION['settings_error']) ?></p><?php unset($_SESSION['settings_error']); endif ?>
-<?= form('settings', 'row deductions') ?><?php foreach (['AHV/IV/EO'=>'AHV/IV/EO %','ALV'=>'ALV %','Quellensteuer'=>'<abbr title="Quellensteuer">QSt</abbr> %'] as $k => $l): ?>
+<?= form('settings', 'row deductions') ?><?php foreach (['AHV/IV/EO'=>'AHV/IV/EO %','ALV'=>'ALV %','Quellensteuer'=>'<abbr title="Quellensteuer">QSt</abbr> %','NBU'=>'<abbr title="Nichtberufsunfallversicherung">NBU</abbr> %'] as $k => $l): ?>
 <p><label><?= $l ?> <input name="s[<?= $k ?>]" value="<?= e($set[$k]) ?>" type=tel inputmode=decimal pattern="(100([.,]0{1,3})?|[0-9]{1,2}([.,][0-9]{1,3})?)" title="Prozentsatz von 0 bis 100" required></label></p>
 <?php endforeach ?><button class="right">Speichern</button></form>
-<p><small>Änderungen an den Abzügen gelten nur für neu erfasste Einsätze.</small></p>
+<p><small>Änderungen an den Abzügen gelten nur für neu erfasste Einsätze. NBU wird nur bei Personen abgezogen, bei denen es eingeschaltet ist; den Satz nennt die Unfallversicherung.</small></p>
+<?php // Personen über der NBU-Schwelle, bei denen nichts abgezogen wird
+$over = array_filter($list, fn($x) => !$x['nbu'] && nbu_status((int)$x['id'])['liable']);
+if ($over): ?><div class="nbu-hint" role="status"><strong>⚠ NBU-Schwelle erreicht:</strong> <?= e(implode(', ', array_column($over, 'name'))) ?> – der NBU-Abzug ist ausgeschaltet. Die Versicherung ist trotzdem nötig; trägt der Arbeitgeber die Prämie selbst, ist hier nichts zu tun.</div><?php endif ?>
 <?php // Lohngrenzen je Jahr
 $limits = q('SELECT * FROM limits ORDER BY year DESC');
 $limitEdit = q('SELECT * FROM limits WHERE year=?', [(int)($_GET['limit'] ?? 0)])[0] ?? null;

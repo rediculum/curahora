@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // Lohnberechnung und Abrechnungsblatt
-const PCT_COLUMNS = ['AHV/IV/EO' => 'pct_ahv', 'ALV' => 'pct_alv', 'Quellensteuer' => 'pct_qst'];
+const PCT_COLUMNS = ['AHV/IV/EO' => 'pct_ahv', 'ALV' => 'pct_alv', 'Quellensteuer' => 'pct_qst', 'NBU' => 'pct_nbu'];
 
 // Die in einem Monat (oder Jahr) verwendeten Sätze, z. B. «5.3» oder «5.3 / 5.5»; ohne Einträge der aktuelle
 function percent(string $rate, string $period, ?int $employee = null): string {
@@ -9,7 +9,38 @@ function percent(string $rate, string $period, ?int $employee = null): string {
     $col = PCT_COLUMNS[$rate];
     $used = array_column(q("SELECT DISTINCT $col p FROM hours WHERE substr(day,1,?)=? AND (? IS NULL OR employee_id=?) ORDER BY day",
         [strlen($period), $period, $employee, $employee]), 'p');
+    // NBU wird nicht bei allen abgezogen: Einsätze ohne Abzug zählen beim Satz nicht mit
+    if ($rate === 'NBU') $used = array_filter($used, fn($p) => (float)$p > 0);
     return implode(' / ', $used ?: [$set[$rate]]);
+}
+
+// Sätze für einen neu erfassten Einsatz in der Reihenfolge von PCT_COLUMNS; NBU nur, wenn bei der Person eingeschaltet
+function current_rates(int $employee): array {
+    global $set;
+    $nbu = !empty(q('SELECT nbu FROM employees WHERE id=?', [$employee])[0]['nbu']);
+    return array_map(fn($k) => $k === 'NBU' && !$nbu ? '0' : $set[$k], array_keys(PCT_COLUMNS));
+}
+
+// NBU-Schwelle: In den letzten 3 oder 12 Monaten im Schnitt mindestens 8 Stunden pro Woche oder
+// überwiegend Wochen ab 8 Stunden. Gezählt werden ganze Kalenderwochen mit Einsätzen
+function nbu_status(int $employee, ?string $today = null): array {
+    $today ??= date('Y-m-d');
+    $result = ['liable' => false, 'periods' => []];
+    foreach ([3, 12] as $months) {
+        $start = date('Y-m-d', strtotime("$today -$months months"));
+        $weeks = [];
+        foreach (q('SELECT day, hours FROM hours WHERE employee_id=? AND day>=? AND day<=?', [$employee, $start, $today]) as $r) {
+            $monday = (new DateTimeImmutable($r['day']))->modify('monday this week');
+            if ($monday->format('Y-m-d') < $start || $monday->modify('+6 days')->format('Y-m-d') > $today) continue;
+            $weeks[$monday->format('Y-m-d')] = ($weeks[$monday->format('Y-m-d')] ?? 0) + $r['hours'];
+        }
+        if (!$weeks) continue;
+        $average = array_sum($weeks) / count($weeks);
+        $long = count(array_filter($weeks, fn($h) => $h >= 8));
+        $result['periods'][$months] = ['average' => $average, 'long' => $long, 'weeks' => count($weeks)];
+        if ($average >= 8 || $long * 2 > count($weeks)) $result['liable'] = true;
+    }
+    return $result;
 }
 
 function payroll(array $emp, string $month): array {
@@ -26,6 +57,7 @@ function payroll(array $emp, string $month): array {
         $groups = q("SELECT $col p, SUM(hours * rate) a FROM hours WHERE employee_id=? AND substr(day,1,7)=? GROUP BY $col", [$emp['id'], $month]);
         $d = count($groups) === 1 ? (int)round($gross * (float)$groups[0]['p'] / 100)
             : (int)round(array_sum(array_map(fn($g) => $g['a'] * (float)$g['p'] / 100, $groups)));
+        // Die Zeile steht immer an derselben Stelle; ohne NBU-Abzug wird sie nur nicht angezeigt
         $net -= $d; $rows[] = ["$r (" . percent($r, $month, $emp['id']) . ' %)', -$d];
     }
     $rows[] = ['Nettolohn ausbezahlt CHF', $net];
@@ -83,7 +115,7 @@ function render(string $template, array $emp, string $month): string {
     $dayTable .= '</tbody></table>';
 
     $sumTable = '<table class="sum"><tbody>';
-    foreach ($rows as [$label, $value]) $sumTable .= '<tr><td>' . e($label) . '<td>' . chf($value);
+    foreach ($rows as [$label, $value]) if ($value !== 0 || !str_starts_with($label, 'NBU')) $sumTable .= '<tr><td>' . e($label) . '<td>' . chf($value);
     $sumTable .= '</tbody></table>';
 
     // Angaben zu Mitarbeiter und Arbeitgeber untereinander, der Name fett, leere Zeilen entfallen

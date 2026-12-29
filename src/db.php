@@ -37,3 +37,15 @@ if (!in_array('settings', $tables, true)) {
         WHERE NOT EXISTS (SELECT 1 FROM employees)");
     $db->commit();
 }
+
+// Seit 1.1: NBU. Ergänzt neue und bestehende Datenbanken einmalig; erfasste Einsätze bleiben ohne Abzug
+if (!in_array('pct_nbu', array_column(q('PRAGMA table_info(hours)'), 'name'), true)) {
+    $db->exec('BEGIN IMMEDIATE');
+    // Nochmals prüfen: eine gleichzeitige Anfrage könnte schneller gewesen sein
+    if (!in_array('pct_nbu', array_column(q('PRAGMA table_info(hours)'), 'name'), true)) {
+        $db->exec("ALTER TABLE hours ADD COLUMN pct_nbu TEXT NOT NULL DEFAULT '0'");
+        $db->exec('ALTER TABLE employees ADD COLUMN nbu INTEGER NOT NULL DEFAULT 0');
+        $db->exec("INSERT OR IGNORE INTO settings VALUES ('NBU', '1.432')");
+    }
+    $db->exec('COMMIT');
+}

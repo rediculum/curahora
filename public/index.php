@@ -16,7 +16,7 @@ function ahv_ok(string $n): bool {
 function e($v): string { return htmlspecialchars((string)$v); }
 function chf(int $r): string { return number_format($r / 100, 2, '.', "'"); }
 $set = array_column(q('SELECT * FROM settings'), 'v', 'k');
-$rates = ['AHV/IV/EO', 'ALV', 'Quellensteuer'];
+$rates = array_keys(PCT_COLUMNS);
 $token = $_SESSION['t'] ??= bin2hex(random_bytes(16));
 $page = in_array($_GET['p'] ?? '', ['payroll', 'year', 'stats', 'admin'], true) ? $_GET['p'] : 'time';
 
@@ -46,9 +46,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['old'] = $_POST;
         } else {
         if ($ahv !== '') $ahv = substr($ahv, 0, 3) . '.' . substr($ahv, 3, 4) . '.' . substr($ahv, 7, 4) . '.' . substr($ahv, 11);
-        $v = [trim($_POST['name']), trim($_POST['street']), trim($_POST['zip']), trim($_POST['city']), trim(chunk_split($iban, 4, ' ')), (int)round((float)$rate * 100), $ahv, $birthday];
-        if ($_POST['id']) q('UPDATE employees SET name=?,street=?,zip=?,city=?,iban=?,rate=?,ahv=?,birthday=? WHERE id=?', [...$v, $_POST['id']]);
-        else q('INSERT INTO employees(name,street,zip,city,iban,rate,ahv,birthday) VALUES(?,?,?,?,?,?,?,?)', $v);
+        $v = [trim($_POST['name']), trim($_POST['street']), trim($_POST['zip']), trim($_POST['city']), trim(chunk_split($iban, 4, ' ')), (int)round((float)$rate * 100), $ahv, $birthday, empty($_POST['nbu']) ? 0 : 1];
+        if ($_POST['id']) q('UPDATE employees SET name=?,street=?,zip=?,city=?,iban=?,rate=?,ahv=?,birthday=?,nbu=? WHERE id=?', [...$v, $_POST['id']]);
+        else q('INSERT INTO employees(name,street,zip,city,iban,rate,ahv,birthday,nbu) VALUES(?,?,?,?,?,?,?,?,?)', $v);
         }
     } elseif ($a === 'hours') {
         $from = ($_POST['from_h'] ?? '') . ':' . ($_POST['from_m'] ?? ''); $to = ($_POST['to_h'] ?? '') . ':' . ($_POST['to_m'] ?? '');
@@ -69,11 +69,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 q('UPDATE hours SET employee_id=?,day=?,hours=?,time_from=?,time_to=?,rate=? WHERE id=?',
                     [$_POST['employee'], $_POST['day'], $h, $from, $to, $rate, $_POST['id']]);
                 // Abzugssätze bleiben wie erfasst, ausser sie sollen ausdrücklich erneuert werden
-                if (!empty($_POST['refresh'])) q('UPDATE hours SET pct_ahv=?,pct_alv=?,pct_qst=? WHERE id=?',
-                    [...array_map(fn($k) => $set[$k], $rates), $_POST['id']]);
+                if (!empty($_POST['refresh'])) q('UPDATE hours SET pct_ahv=?,pct_alv=?,pct_qst=?,pct_nbu=? WHERE id=?',
+                    [...current_rates((int)$_POST['employee']), $_POST['id']]);
+                // NBU hängt an der Person und wandert deshalb nicht mit dem Eintrag mit
+                elseif ($moved) q('UPDATE hours SET pct_nbu=? WHERE id=?', [current_rates((int)$_POST['employee'])[3], $_POST['id']]);
             } else {
-                q('INSERT INTO hours(employee_id,day,hours,time_from,time_to,rate,pct_ahv,pct_alv,pct_qst) VALUES(?,?,?,?,?,?,?,?,?)',
-                    [$_POST['employee'], $_POST['day'], $h, $from, $to, $current, ...array_map(fn($k) => $set[$k], $rates)]);
+                q('INSERT INTO hours(employee_id,day,hours,time_from,time_to,rate,pct_ahv,pct_alv,pct_qst,pct_nbu) VALUES(?,?,?,?,?,?,?,?,?,?)',
+                    [$_POST['employee'], $_POST['day'], $h, $from, $to, $current, ...current_rates((int)$_POST['employee'])]);
             }
         } else {
             $_SESSION['error'] = 'Nicht gespeichert: Die Endzeit muss nach der Anfangszeit liegen.';
