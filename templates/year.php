@@ -35,6 +35,8 @@ $meter = function (string $name, int $gross, int $max, int $rate = 0, ?int $free
     $ratio = $max > 0 ? $gross / $max : ($gross > 0 ? 2 : 0);
     $level = $over > 0 ? 'over' : ($ratio >= 0.85 ? 'near' : 'ok');
     $amount = $over > 0 ? '⚠ überschritten um CHF ' . chf($over) : 'CHF ' . chf(-$over);
+    // Abgerundet, damit 100 % erst bei erreichter Grenze erscheinen; bei Überschreitung leer
+    $percent = $over > 0 ? '' : floor($ratio * 100) . ' %';
     $hours = '';
     if ($rate > 0) {
         $format = fn(float $h): string => rtrim(rtrim(number_format($h, 2, '.', "'"), '0'), '.');
@@ -43,7 +45,7 @@ $meter = function (string $name, int $gross, int $max, int $rate = 0, ?int $free
             : 'ca. ' . $format(floor(max(0, min(-$over, $free ?? -$over)) * 4 / $rate) / 4)) . ' Std.</span>';
     }
     return '<li class="' . $level . '"><span class="name">' . e($name) . '</span>'
-        . '<span class="bar" aria-hidden="true"><i style="width:' . round(min($ratio, 1) * 100, 1) . '%"></i></span>'
+        . '<span class="level"><span class="bar" aria-hidden="true"><i style="width:' . round(min($ratio, 1) * 100, 1) . '%"></i></span><span class="pct">' . $percent . '</span></span>'
         . '<span class="rest"><b>' . $amount . '</b>' . $hours . '<small>' . chf($gross) . ' von ' . chf($max)
         . ($rate > 0 ? ' · Ansatz ' . chf($rate) : '') . '</small></span>';
 };

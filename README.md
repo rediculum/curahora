@@ -16,7 +16,7 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 - **Lohnabrechnung** auf einer A4-Seite, Druck oder PDF über den Browser, mit Pfeilen zum Monatsblättern
 - **QR zum Bezahlen**: Swiss QR Code mit IBAN, Nettolohn und Mitteilung zum Scannen mit der Banking-App (braucht IBAN, PLZ und Ort der Person)
 - **NBU-Abzug** (Nichtberufsunfallversicherung) pro Person ein- und ausschaltbar, mit Hinweis, sobald die Schwelle von 8 Wochenstunden erreicht ist (Durchschnitt oder Mehrheit der Wochen der letzten 3 bzw. 12 Monate). Der Prämiensatz wird in der Verwaltung eingetragen
-- **Jahresübersicht** je Person und total; am Bildschirm zusätzlich «Noch verfügbar» bis zu den Lohngrenzen (Franken und Stunden), im Ausdruck ohne Grenzen
+- **Jahresübersicht** je Person und total; am Bildschirm zusätzlich «Noch verfügbar» bis zu den Lohngrenzen (Franken, Prozent und Stunden), im Ausdruck ohne Grenzen
 - **Statistik** mit Anteilen je Person, Stunden pro Monat samt Vorjahr, Heatmap über das Jahr und betreuten Wochentagen; Druck oder PDF über den Browser
 - **Verwaltung** von Mitarbeitenden, Abzugssätzen, Lohngrenzen, Arbeitgeber und Abrechnungsvorlage
 - **CSV-Import** mit Vorschau und Erkennung bereits vorhandener Einsätze

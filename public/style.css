@@ -318,7 +318,9 @@ form.row.deductions button{grid-column:1/-1}
 .available li.near{--level:#d97706}
 .available li.over{--level:#dc2626}
 .available li.all{margin-top:.3rem;padding-top:.7rem;border-top:1px solid var(--line);font-weight:700}
-.available .bar{height:1.1rem;border-radius:9px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.available .level{display:flex;align-items:center;gap:.6rem}
+.available .pct{flex:none;min-width:3.3rem;text-align:right;font-variant-numeric:tabular-nums}
+.available .bar{flex:1;height:1.1rem;border-radius:9px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
 .available .bar i{display:block;height:100%;background:var(--level)}
 .available .rest{text-align:right}
 .available .rest>span{font-weight:400;white-space:nowrap}
@@ -326,8 +328,8 @@ form.row.deductions button{grid-column:1/-1}
 .available small{display:block;font-weight:400;opacity:.65}
 .printrow{display:flex;justify-content:flex-end;margin:0 0 .6rem}
 .printrow>button.printbtn{display:grid;place-items:center;width:2.75rem;height:2.6rem;padding:0}
-@media screen and (max-width:850px){.available li{grid-template-columns:1fr auto}.available .name{grid-column:1;grid-row:1}.available .rest{grid-column:2;grid-row:1}.available .bar{grid-column:1/-1;grid-row:2}}
-@media screen and (max-width:480px){.available li{grid-template-columns:1fr}.available .rest{grid-column:1;grid-row:3;text-align:left}.available .bar{grid-row:2}}
+@media screen and (max-width:850px){.available li{grid-template-columns:1fr auto}.available .name{grid-column:1;grid-row:1}.available .rest{grid-column:2;grid-row:1}.available .level{grid-column:1/-1;grid-row:2}}
+@media screen and (max-width:480px){.available li{grid-template-columns:1fr}.available .rest{grid-column:1;grid-row:3;text-align:left}.available .level{grid-row:2}}
 @media print{.available,.printrow{display:none}}
 .newhours label{display:flex;flex-direction:column;gap:0;flex:1;min-width:8rem}
 .newhours label input,.newhours label select{flex:none;width:100%}
