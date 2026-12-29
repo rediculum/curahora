@@ -6,15 +6,13 @@ Kleine Web-App für private Arbeitgeber in der Schweiz, die Haushalts- oder Betr
 
 Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deutsch.
 
-![Zeiterfassung mit erfassten Stunden und Wochenwarnung](docs/zeiterfassung.png)
+![Zeiterfassung mit Wochenplan](docs/zeiterfassung.png)
 
-> Alle Personen und Angaben in den Bildschirmfotos sind erfunden. Eine neue Installation enthält die Beispielpersonen «Erika Beispiel» (Arbeitgeberin) und «Felix Muster» (Mitarbeiter); die gezeigten Einsätze wurden für die Bilder erfasst. Für Lohnabrechnung, Jahresübersicht, Statistik, Verwaltung und NBU kommen zwei weitere erfundene Personen hinzu.
+> Alle Personen und Angaben in den Bildschirmfotos sind erfunden. Eine neue Installation enthält die Beispielpersonen «Erika Beispiel» (Arbeitgeberin) und «Felix Muster» (Mitarbeiter); die gezeigten Einsätze wurden für die Bilder erfasst. Für Zeiterfassung, Lohnabrechnung, Jahresübersicht, Statistik, Verwaltung und NBU kommen zwei weitere erfundene Personen hinzu.
 
 ## Funktionen
 
-- **Zeiterfassung** in Viertelstunden; Einträge werden in einem Popup bearbeitet
-- **Erfasste Stunden** mit farblich getrennten Kalenderwochen, Filter pro Person, Monatspfeilen und Total (Stunden und Bruttolohn)
-- **Warnung** unter der Liste, wenn jemand mehr als 8 Stunden in einer Woche arbeitet
+- **Zeiterfassung** in Viertelstunden, darunter die Woche als Plan (auf dem Telefon als Liste) mit je einer Farbe pro Person und den Totalen für Woche und Monat; ein Klick auf einen Einsatz öffnet ihn zum Bearbeiten oder Löschen
 - **Lohnabrechnung** auf einer A4-Seite, Druck oder PDF über den Browser
 - **NBU-Abzug** (Nichtberufsunfallversicherung) pro Person ein- und ausschaltbar, mit Hinweis, sobald die Schwelle von 8 Wochenstunden erreicht ist (Durchschnitt oder Mehrheit der Wochen der letzten 3 bzw. 12 Monate). Der Prämiensatz wird in der Verwaltung eingetragen
 - **Jahresübersicht** je Person und total; am Bildschirm zusätzlich «Noch verfügbar» bis zu den Lohngrenzen (Franken und Stunden), im Ausdruck ohne Grenzen

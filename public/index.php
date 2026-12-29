@@ -132,6 +132,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     parse_str($_SERVER['QUERY_STRING'] ?? '', $query);
     if (!isset($_SESSION['error'])) unset($query['edit']);
     if (!isset($_SESSION['limit_error'])) unset($query['limit']);
+    // Nach dem Erfassen oder Ändern die Woche des Einsatzes zeigen
+    if ($a === 'hours' && !isset($_SESSION['error']) && preg_match('/^20\d\d-\d\d-\d\d$/D', $_POST['day'] ?? '')) $query['week'] = $_POST['day'];
     // Kurze Rückmeldung, sofern nichts beanstandet wurde
     $done = match ($a) {
         'hours' => empty($_POST['id']) ? 'Einsatz am ' . date('d.m.Y', (int)strtotime((string)$_POST['day'])) . ' gespeichert.' : 'Einsatz geändert.',
