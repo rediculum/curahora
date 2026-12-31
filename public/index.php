@@ -2,6 +2,8 @@
 declare(strict_types=1);
 // Fremde Seiten dürfen die App nicht einbetten
 header('X-Frame-Options: DENY');
+// Session-Cookie: kein Zugriff per JavaScript, nicht bei Anfragen fremder Seiten, bei HTTPS nur verschlüsselt
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !in_array($_SERVER['HTTPS'] ?? '', ['', 'off'], true)]);
 session_start();
 require __DIR__ . '/../src/version.php';
 require __DIR__ . '/../src/db.php';
