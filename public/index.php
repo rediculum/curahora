@@ -54,7 +54,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($a === 'hours') {
         $from = ($_POST['from_h'] ?? '') . ':' . ($_POST['from_m'] ?? ''); $to = ($_POST['to_h'] ?? '') . ':' . ($_POST['to_m'] ?? '');
         $valid = '/^([01]\d|2[0-3]):(00|15|30|45)$/';
-        if (preg_match($valid, $from) && preg_match($valid, $to) && $to > $from) {
+        $day = (string)($_POST['day'] ?? '');
+        if (import_day($day) !== $day) {
+            $_SESSION['error'] = 'Nicht gespeichert: Das Datum ist ungültig.';
+        } elseif (preg_match($valid, $from) && preg_match($valid, $to) && $to > $from) {
             $h = (strtotime("1970-01-01 $to UTC") - strtotime("1970-01-01 $from UTC")) / 3600;
             // Neue Einträge erhalten den aktuellen Stundensatz; bestehende behalten ihren,
             // ausser er wird im Formular geändert oder der Eintrag einer anderen Person zugeordnet
@@ -68,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $moved = (int)$before['employee_id'] !== (int)$_POST['employee'];
                 $rate = $typed !== null && $typed !== (int)$before['rate'] ? $typed : ($moved ? $current : (int)$before['rate']);
                 q('UPDATE hours SET employee_id=?,day=?,hours=?,time_from=?,time_to=?,rate=? WHERE id=?',
-                    [$_POST['employee'], $_POST['day'], $h, $from, $to, $rate, $_POST['id']]);
+                    [$_POST['employee'], $day, $h, $from, $to, $rate, $_POST['id']]);
                 // Abzugssätze bleiben wie erfasst, ausser sie sollen ausdrücklich erneuert werden
                 if (!empty($_POST['refresh'])) q('UPDATE hours SET pct_ahv=?,pct_alv=?,pct_qst=?,pct_nbu=? WHERE id=?',
                     [...current_rates((int)$_POST['employee']), $_POST['id']]);
@@ -76,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 elseif ($moved) q('UPDATE hours SET pct_nbu=? WHERE id=?', [current_rates((int)$_POST['employee'])[3], $_POST['id']]);
             } else {
                 q('INSERT INTO hours(employee_id,day,hours,time_from,time_to,rate,pct_ahv,pct_alv,pct_qst,pct_nbu) VALUES(?,?,?,?,?,?,?,?,?,?)',
-                    [$_POST['employee'], $_POST['day'], $h, $from, $to, $current, ...current_rates((int)$_POST['employee'])]);
+                    [$_POST['employee'], $day, $h, $from, $to, $current, ...current_rates((int)$_POST['employee'])]);
             }
         } else {
             $_SESSION['error'] = 'Nicht gespeichert: Die Endzeit muss nach der Anfangszeit liegen.';
@@ -137,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($a === 'hours' && !isset($_SESSION['error']) && preg_match('/^20\d\d-\d\d-\d\d$/D', $_POST['day'] ?? '')) $query['week'] = $_POST['day'];
     // Kurze Rückmeldung, sofern nichts beanstandet wurde
     $done = match ($a) {
-        'hours' => empty($_POST['id']) ? 'Einsatz am ' . date('d.m.Y', (int)strtotime((string)$_POST['day'])) . ' gespeichert.' : 'Einsatz geändert.',
+        'hours' => empty($_POST['id']) ? 'Einsatz am ' . date('d.m.Y', (int)strtotime($day)) . ' gespeichert.' : 'Einsatz geändert.',
         'delete' => 'Einsatz gelöscht.',
         'employee' => 'Person gespeichert.',
         'delete_employee' => 'Person gelöscht.',
