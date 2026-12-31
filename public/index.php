@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+// Fremde Seiten dürfen die App nicht einbetten
+header('X-Frame-Options: DENY');
 session_start();
 require __DIR__ . '/../src/version.php';
 require __DIR__ . '/../src/db.php';
