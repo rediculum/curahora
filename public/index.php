@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+// Fehlerdetails nur ins Protokoll, nie auf die Seite
+ini_set('display_errors', '0');
 // Fremde Seiten dürfen die App nicht einbetten
 header('X-Frame-Options: DENY');
 // Session-Cookie: kein Zugriff per JavaScript, nicht bei Anfragen fremder Seiten, bei HTTPS nur verschlüsselt
