@@ -2,6 +2,22 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.7.0 – 02.01.2027
+
+### Neu
+
+- **Private Termine** im Wochenplan, mit Titel und wählbarer Farbe. Sie erscheinen gestrichelt und zählen nicht zu Stunden, Lohn und Statistik.
+- Farbe pro Person, wählbar in der Verwaltung; bestehende Personen behalten ihre bisherige Farbe.
+- Schalter «Farben für Rot-Grün-Blinde» in der Verwaltung
+
+### Behoben
+
+- «NBU vom Lohn abziehen» ging verloren, wenn das Fenster «Neue Person» vorher abgebrochen wurde.
+
+### Hinweise zum Update
+
+- Die Datenbank wird beim ersten Aufruf automatisch ergänzt; erfasste Einsätze bleiben unverändert. Vorher sichern.
+
 ## 1.6.1 – 02.01.2027
 
 ### Behoben
