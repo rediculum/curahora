@@ -4,6 +4,15 @@ declare(strict_types=1);
 ini_set('display_errors', '0');
 // Fremde Seiten dürfen die App nicht einbetten
 header('X-Frame-Options: DENY');
+// Statusseite für die Überwachung, ohne Session
+if (($_GET['p'] ?? '') === 'health') {
+    require __DIR__ . '/../src/health.php';
+    header('Content-Type: text/plain; charset=utf-8');
+    header('Cache-Control: no-store');
+    $ok = health_ok();
+    http_response_code($ok ? 200 : 503);
+    exit($ok ? 'OK' : 'Datenbank nicht verfügbar');
+}
 // Session-Cookie: kein Zugriff per JavaScript, nicht bei Anfragen fremder Seiten, bei HTTPS nur verschlüsselt
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !in_array($_SERVER['HTTPS'] ?? '', ['', 'off'], true)]);
 session_start();
