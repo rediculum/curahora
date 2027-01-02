@@ -529,18 +529,16 @@ html .swatches input{appearance:none;flex:none;display:grid;place-items:center;w
 .swatches input:checked::before{content:"✓";color:#fff;font:700 1rem/1 sans-serif;text-shadow:0 0 2px #000,0 0 2px #000}
 .swatches input:focus-visible{outline-offset:5px}
 .dot{display:inline-block;width:.85rem;height:.85rem;margin-right:.55rem;border-radius:50%;background:var(--c);vertical-align:-1px}
-/* Private Termine: Umschalter, Formular und gestrichelter Rahmen im Plan */
+/* Private Termine: Umschalter, Formular und Darstellung im Plan */
 .kind{display:inline-flex;gap:.25rem;margin:0 0 .7rem;padding:.25rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .kind a{padding:.45rem 1rem;border-radius:9px;color:inherit;font-weight:600;text-align:center;text-decoration:none}
 .kind a.on{background:var(--accent);color:#fff}
-.plan .shift.private{border:2px dashed var(--c);background:var(--card);line-height:1.25}
+.plan .shift.private{padding:.1rem .5rem;line-height:1.25}
 .plan .shift.private b{margin-top:-.05rem}
-.plan-list a.private{border:2px dashed var(--c);background:none}
 /* Ausgefüllt: weisse oder dunkle Schrift, je nach Helligkeit der Farbe */
-.plan .shift.private.filled,.plan-list a.private.filled{border:0;background:var(--c);color:#fff;color:oklch(from var(--c) clamp(.15,(.6 - l) * 1000,1) 0 0)}
-.plan .shift.private.filled{padding:.1rem .5rem}
-.plan-list a.private.filled{padding:.55rem .75rem}
-.plan .shift.private.filled small,.plan-list a.private.filled span{opacity:1}
+.plan .shift.private,.plan-list a.private{border:0;background:var(--c);color:#fff;color:oklch(from var(--c) clamp(.15,(.6 - l) * 1000,1) 0 0)}
+.plan-list a.private{padding:.55rem .75rem}
+.plan .shift.private small,.plan-list a.private span{opacity:1}
 .plan-list a b{min-width:0;overflow-wrap:anywhere}
 @media screen and (min-width:701px){.newhours.private .swatches{flex:0 0 auto;max-width:11.1rem}}
 @media screen and (max-width:700px){

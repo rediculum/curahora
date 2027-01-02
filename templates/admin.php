@@ -86,9 +86,8 @@ $limitVal = fn(string $k) => $limitOld[$k] ?? ($limitEdit ? ($k === 'year' ? $li
 <?= form('settings', 'employer') ?><label>Name <input name="s[employer_name]" value="<?= e($set['employer_name']) ?>" maxlength=100></label><label>Adresse <input name="s[employer_address]" value="<?= e($set['employer_address']) ?>" maxlength=200></label><button class="right">Speichern</button></form>
 <h1><span class="badge"><?= icon('palette') ?></span>Farben</h1>
 <?= form('palette', 'palette') ?><div><label class="switch"><input type=checkbox role=switch name=colorblind value=1<?= $colorblind ? ' checked' : '' ?> onchange="this.form.submit()"> Farben für Rot-Grün-Blinde</label>
-<span class="preview" aria-hidden="true"><?php foreach (array_keys(color_names()) as $i): ?><i class="dot" style="--c:<?= color_var($i) ?>"></i><?php endforeach ?></span></div>
-<div><label class="switch"><input type=checkbox role=switch name=filled value=1<?= $filled ? ' checked' : '' ?> onchange="this.form.submit()"> Private Termine ausgefüllt</label></div></form>
-<p><small>Die Farben gelten für den Wochenplan, die Statistik und die Farbauswahl. Private Termine sind ausgefüllt oder haben einen gestrichelten Rand.</small></p>
+<span class="preview" aria-hidden="true"><?php foreach (array_keys(color_names()) as $i): ?><i class="dot" style="--c:<?= color_var($i) ?>"></i><?php endforeach ?></span></div></form>
+<p><small>Die Farben gelten für den Wochenplan, die Statistik und die Farbauswahl.</small></p>
 <?php require __DIR__ . '/import.php'; ?>
 <h1><span class="badge"><?= icon('file-document-edit') ?></span>Vorlage der Lohnabrechnung</h1>
 <p><button type="button" data-open="template-dialog">Vorlage bearbeiten</button></p>

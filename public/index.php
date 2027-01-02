@@ -43,7 +43,6 @@ function e($v): string { return htmlspecialchars((string)$v); }
 function chf(int $r): string { return number_format($r / 100, 2, '.', "'"); }
 $set = array_column(q('SELECT * FROM settings'), 'v', 'k');
 $colorblind = ($set['palette'] ?? '') === 'colorblind';
-$filled = ($set['private_style'] ?? '') === 'filled';
 $rates = array_keys(PCT_COLUMNS);
 $token = $_SESSION['t'] ??= bin2hex(random_bytes(16));
 $page = in_array($_GET['p'] ?? '', ['payroll', 'year', 'stats', 'admin'], true) ? $_GET['p'] : 'time';
@@ -144,7 +143,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         q("UPDATE settings SET v=? WHERE k='template'", [(string)$_POST['template']]);
     } elseif ($a === 'palette') {
         q('INSERT OR REPLACE INTO settings VALUES (?,?)', ['palette', empty($_POST['colorblind']) ? 'normal' : 'colorblind']);
-        q('INSERT OR REPLACE INTO settings VALUES (?,?)', ['private_style', empty($_POST['filled']) ? 'dashed' : 'filled']);
     } elseif ($a === 'limit') {
         // Lohngrenzen eines Jahres; Tausendertrennzeichen und Leerzeichen sind erlaubt
         $year = trim($_POST['year'] ?? '');
