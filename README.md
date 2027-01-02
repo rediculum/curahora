@@ -1,5 +1,12 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-dunkel.svg"><img src="docs/logo.svg" alt="Curahora" width="420"></picture></h1>
 
+<p align="center">
+<a href="https://github.com/rediculum/curahora/releases/latest"><img src="https://img.shields.io/github/v/release/rediculum/curahora?label=Version&color=2563eb" alt="Neueste Version"></a>
+<a href="#voraussetzungen"><img src="https://img.shields.io/badge/PHP-8.1%2B-777bb4?logo=php&logoColor=white" alt="PHP 8.1 oder neuer"></a>
+<a href="docs/installation.md#datenbank"><img src="https://img.shields.io/badge/Datenbank-SQLite-0f80cc?logo=sqlite&logoColor=white" alt="Datenbank: SQLite"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-PolyForm%20Noncommercial-f2647c" alt="Lizenz: PolyForm Noncommercial"></a>
+</p>
+
 *Curahora* (lat. *cura* = Fürsorge, *hora* = Stunde): Zeiterfassung und Lohnabrechnung für die private Betreuung.
 
 Kleine Web-App für private Arbeitgeber in der Schweiz, die Haushalts- oder Betreuungspersonal beschäftigen und über das **vereinfachte Abrechnungsverfahren** abrechnen: Stunden erfassen, Lohnabrechnungen drucken, Jahresübersicht für die Lohndeklaration erstellen.
