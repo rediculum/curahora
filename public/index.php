@@ -105,6 +105,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 q('INSERT INTO hours(employee_id,day,hours,time_from,time_to,rate,pct_ahv,pct_alv,pct_qst,pct_nbu) VALUES(?,?,?,?,?,?,?,?,?,?)',
                     [$_POST['employee'], $day, $h, $from, $to, $current, ...current_rates((int)$_POST['employee'])]);
+                // Erfassungstag und Datum merken, für die Vorwahl im Formular
+                q('INSERT OR REPLACE INTO settings VALUES (?,?)', ['last_day', date('Y-m-d') . " $day"]);
             }
         }
     } elseif ($a === 'private') {
