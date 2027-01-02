@@ -7,11 +7,12 @@ function options(?int $selected = null, bool $former = false): string { global $
         $o .= "<option value={$x['id']}" . ($selected == $x['id'] ? ' selected' : '') . '>' . e($x['name']) . ($x['active'] ? '' : ' (ehemalig)') . '</option>';
     }
     return $o; }
-// Zwei Auswahllisten: Stunde (00-23) und Viertelstunde (00, 15, 30, 45)
+// Zwei Auswahllisten: Stunde (06-22) und Viertelstunde (00, 15, 30, 45);
+// eine bereits gespeicherte Stunde ausserhalb bleibt wählbar, damit Bearbeiten sie nicht verändert
 function time_select(string $name, string $label, string $time): string {
     [$hour, $minute] = explode(':', $time);
     $hours = ''; $minutes = '';
-    for ($i = 0; $i < 24; $i++) $hours .= '<option' . ($i === (int)$hour ? ' selected' : '') . '>' . sprintf('%02d', $i) . '</option>';
+    for ($i = 0; $i < 24; $i++) if (($i >= 6 && $i <= 22) || $i === (int)$hour) $hours .= '<option' . ($i === (int)$hour ? ' selected' : '') . '>' . sprintf('%02d', $i) . '</option>';
     foreach (['00', '15', '30', '45'] as $m) $minutes .= '<option' . ($m === $minute ? ' selected' : '') . ">$m</option>";
     return "<fieldset class=time><legend>$label</legend><select name={$name}_h aria-label=\"$label Stunde\">$hours</select>"
         . "<span>:</span><select name={$name}_m aria-label=\"$label Minute\">$minutes</select></fieldset>";
