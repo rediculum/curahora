@@ -53,9 +53,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['old'] = $_POST;
         } else {
         if ($ahv !== '') $ahv = substr($ahv, 0, 3) . '.' . substr($ahv, 3, 4) . '.' . substr($ahv, 7, 4) . '.' . substr($ahv, 11);
-        $v = [trim($_POST['name']), trim($_POST['street']), trim($_POST['zip']), trim($_POST['city']), trim(chunk_split($iban, 4, ' ')), (int)round((float)$rate * 100), $ahv, $birthday, empty($_POST['nbu']) ? 0 : 1];
-        if ($_POST['id']) q('UPDATE employees SET name=?,street=?,zip=?,city=?,iban=?,rate=?,ahv=?,birthday=?,nbu=? WHERE id=?', [...$v, $_POST['id']]);
-        else q('INSERT INTO employees(name,street,zip,city,iban,rate,ahv,birthday,nbu) VALUES(?,?,?,?,?,?,?,?,?)', $v);
+        $v = [trim($_POST['name']), trim($_POST['street']), trim($_POST['zip']), trim($_POST['city']), trim(chunk_split($iban, 4, ' ')), (int)round((float)$rate * 100), $ahv, $birthday, empty($_POST['nbu']) ? 0 : 1, color_value($_POST['color'] ?? null)];
+        if ($_POST['id']) q('UPDATE employees SET name=?,street=?,zip=?,city=?,iban=?,rate=?,ahv=?,birthday=?,nbu=?,color=? WHERE id=?', [...$v, $_POST['id']]);
+        else q('INSERT INTO employees(name,street,zip,city,iban,rate,ahv,birthday,nbu,color) VALUES(?,?,?,?,?,?,?,?,?,?)', $v);
         }
     } elseif ($a === 'hours') {
         $from = ($_POST['from_h'] ?? '') . ':' . ($_POST['from_m'] ?? ''); $to = ($_POST['to_h'] ?? '') . ':' . ($_POST['to_m'] ?? '');

@@ -129,7 +129,7 @@ function import_save(array $rows): int {
         if ($r['status'] !== 'ok') continue;
         $id = $r['id'] ?? $new[lower($r['name'])] ?? null;
         if (!$id) {
-            q("INSERT INTO employees(name,street,zip,city,iban,rate,ahv,birthday) VALUES(?,'','','','',?,'','')", [$r['name'], $r['rate']]);
+            q("INSERT INTO employees(name,street,zip,city,iban,rate,ahv,birthday,color) VALUES(?,'','','','',?,'','',?)", [$r['name'], $r['rate'], next_color()]);
             $id = $new[lower($r['name'])] = (int)$db->lastInsertId();
         }
         q('INSERT INTO hours(employee_id,day,hours,time_from,time_to,rate,pct_ahv,pct_alv,pct_qst,pct_nbu) VALUES(?,?,?,?,?,?,?,?,?,?)',

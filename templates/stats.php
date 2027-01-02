@@ -19,9 +19,9 @@ $days = (new DateTime($from))->diff(new DateTime($end))->days + 1;
 $weeks = max(1, $days / 7);
 $months = (int)substr($end, 5, 2) - (int)substr($from, 5, 2) + 1;
 
-// Feste Farbe je Person, unabhängig von Filter und Reihenfolge
+// Farbe wie in der Verwaltung gewählt; die Reihenfolge der Personen ist unabhängig vom Filter
 $ids = array_column($employees, 'id'); sort($ids);
-$color = array_map(fn($i) => 'var(--s' . ($i % 8) . ')', array_flip($ids));
+$color = person_colors();
 $names = array_column($employees, 'name', 'id');
 
 // Je Person: Einsätze, Stunden, Bruttolohn

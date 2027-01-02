@@ -4,9 +4,8 @@ $sunday = $monday->modify('+6 days');
 $entries = q('SELECT id entry, employee_id id, day, time_from f, time_to t FROM hours WHERE day BETWEEN ? AND ? AND time_from IS NOT NULL ORDER BY day, time_from, time_to',
     [$monday->format('Y-m-d'), $sunday->format('Y-m-d')]);
 
-// Feste Farbe je Person wie in der Statistik; der Vorname genügt, ausser er kommt zweimal vor
-$ids = array_column($employees, 'id'); sort($ids);
-$color = array_map(fn($i) => 'var(--s' . ($i % 8) . ')', array_flip($ids));
+// Der Vorname genügt, ausser er kommt zweimal vor
+$color = person_colors();
 $firsts = array_count_values(array_map(fn($x) => strtok($x['name'], ' '), $employees));
 $names = [];
 foreach ($employees as $x) $names[$x['id']] = $firsts[strtok($x['name'], ' ')] > 1 ? $x['name'] : strtok($x['name'], ' ');

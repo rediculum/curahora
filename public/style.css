@@ -521,3 +521,11 @@ body>form.newhours,body>h1:has(~form.newhours),body>form.statsfilter,body>h1:has
 .weeknav a.step.today{width:auto;padding:0 .9rem;text-decoration:none;font-weight:600}
 .weeknav a.step:hover{border-color:var(--accent)}
 @media screen and (max-width:700px){.weeknav{gap:.4rem}.weeknav a.step{width:2.4rem}.weeknav a.step.today{width:auto;padding:0 .6rem}.weeknav strong{min-width:0}}
+/* Farbauswahl und Farbpunkt je Person */
+fieldset.swatches{display:flex;flex-wrap:wrap;gap:.5rem;min-width:0;margin:0;padding:0;border:0}
+.swatches legend{padding:0;margin-bottom:.25rem}
+html .swatches input{appearance:none;flex:none;display:grid;place-items:center;width:1.9rem;min-width:0;height:1.9rem;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--c);cursor:pointer}
+.swatches input:checked{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--c)}
+.swatches input:checked::before{content:"✓";color:#fff;font:700 1rem/1 sans-serif;text-shadow:0 0 2px #000,0 0 2px #000}
+.swatches input:focus-visible{outline-offset:5px}
+.dot{display:inline-block;width:.85rem;height:.85rem;margin-right:.55rem;border-radius:50%;background:var(--c);vertical-align:-1px}
