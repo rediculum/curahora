@@ -2,6 +2,21 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.12.0 – 02.01.2027
+
+### Neu
+
+- Der Wochenplan lässt sich als Bild teilen, zum Beispiel mit WhatsApp: Knopf neben dem Druckknopf. Am Computer wird das Bild gespeichert.
+
+### Geändert
+
+- Auf dem Telefon stehen die Pfeile zum Blättern neben dem Wochentitel.
+- Bei privaten Terminen stehen Titel und Datum auf einer Zeile, auf dem Telefon und im Fenster zum Bearbeiten.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen.
+
 ## 1.11.0 – 02.01.2027
 
 ### Neu
