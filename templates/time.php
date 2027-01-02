@@ -48,8 +48,8 @@ $clock = fn(string $k, string $default): string => isset($old[$k . '_h'], $old[$
 <?= form('private', 'dialog-form') ?><input type=hidden name=id value="<?= $private['id'] ?>">
 <h2 id="hours-title"><?= icon('clock-edit-outline') ?>Privaten Termin bearbeiten</h2>
 <?php if ($error): ?><p role="alert"><?= e($error) ?></p><?php endif ?>
-<label>Titel <input name=title maxlength=100 list=titles autocomplete=off value="<?= e($val('title', '')) ?>" required></label>
-<label>Datum <input type=date name=day value="<?= e($val('day', '')) ?>" required></label>
+<div class="who-row"><label>Titel <input name=title maxlength=100 list=titles autocomplete=off value="<?= e($val('title', '')) ?>" required></label>
+<label>Datum <input type=date name=day value="<?= e($val('day', '')) ?>" required></label></div>
 <div class="times-row"><?= time_select('from', 'Von', $clock('from', '10:00')) ?><?= time_select('to', 'Bis', $clock('to', '11:00')) ?></div>
 <?= swatches($old ? color_value($old['color'] ?? null) : (int)$private['color']) ?>
 <div class="buttons"><button class="remove" form="delete-entry" onclick="return confirm('Termin wirklich löschen?')">Löschen</button><button type="button" class="cancel" data-close>Abbrechen</button><button>Speichern</button></div>
