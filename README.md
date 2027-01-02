@@ -29,6 +29,10 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 
 ## Bildschirmfotos
 
+### Wochenplan drucken
+
+![Gedruckter Wochenplan im Querformat mit Einsätzen und privaten Terminen](docs/wochenplan-druck.png)
+
 ### Eintrag bearbeiten
 
 <img src="docs/eintrag-bearbeiten.png" alt="Fenster zum Bearbeiten oder Löschen eines Einsatzes" width="420">
@@ -52,6 +56,10 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 ### Verwaltung
 
 ![Verwaltung](docs/verwaltung.png)
+
+### Farben
+
+![Schalter für die Farben bei Rot-Grün-Blindheit und für ausgefüllte private Termine](docs/farben.png)
 
 ### NBU-Abzug pro Person
 
