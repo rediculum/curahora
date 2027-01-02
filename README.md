@@ -40,10 +40,6 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 
 ![Lohnabrechnung](docs/lohnabrechnung.png)
 
-### Jahresübersicht
-
-![Jahresübersicht für die Lohndeklaration](docs/jahresuebersicht.png)
-
 ### Mobil, dunkles Design
 
 <img src="docs/mobile-dunkel.png" alt="Zeiterfassung auf dem Mobiltelefon" width="320">
