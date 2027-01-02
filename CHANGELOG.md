@@ -2,6 +2,20 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.10.0 – 02.01.2027
+
+### Neu
+
+- Beim Titel eines privaten Termins werden die bisher verwendeten Titel vorgeschlagen.
+
+### Geändert
+
+- Die Stundenauswahl geht bei Einsätzen und privaten Terminen von 6 bis 22 Uhr. Bereits erfasste Zeiten ausserhalb bleiben erhalten und bearbeitbar.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen.
+
 ## 1.9.0 – 02.01.2027
 
 ### Neu
