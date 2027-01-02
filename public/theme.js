@@ -117,7 +117,7 @@ function planImage(plan) {
     if (theme) root.dataset.theme = theme; else delete root.dataset.theme;
 
     const times = [...plan.querySelectorAll('.plan-times span')].map(s => s.textContent);
-    const hour = Math.max(60, Math.min(100, 1300 / times.length)), left = 110, width = 1200, column = (width - 30 - left) / 7, top = 190, bottom = top + times.length * hour;
+    const hour = Math.max(52, Math.min(72, 1000 / times.length)), left = 110, width = 1200, column = (width - 30 - left) / 7, top = 190, bottom = top + times.length * hour;
     const canvas = document.createElement('canvas'), scale = 1.3, c = canvas.getContext('2d'), family = getComputedStyle(document.body).fontFamily;
     canvas.width = width * scale; canvas.height = (bottom + 60) * scale; c.scale(scale, scale);
     const write = (value, x, y, size, { weight = 400, align = 'left', color = '#171a26', max } = {}) => {
@@ -146,18 +146,24 @@ function planImage(plan) {
             if (!s.full) box(s.color, sx, sy, 6, sh);
             const tx = sx + (s.full ? 9 : 13) - (s.lanes > 1 ? 3 : 0), space = sx + sw - tx - 4, color = s.full ? s.ink : '#171a26';
             const measure = (value, size, weight = 400) => { c.font = `${weight} ${size}px ${family}`; return c.measureText(value).width; };
-            // Schrift so gross, dass das längste Wort Platz hat, aber nicht unlesbar klein
-            const words = s.title.split(/\s+/), size = Math.max(15, Math.min(24, 24 * space / Math.max(...words.map(w => measure(w, 24, 700))))), line = size * 1.13;
-            const lines = [];
-            for (let word of words) {
-                if (lines.length && measure(lines.at(-1) + ' ' + word, size, 700) <= space) { lines.push(lines.pop() + ' ' + word); continue; }
-                while (measure(word, size, 700) > space && word.length > 3) {
-                    let n = word.length - 1;
-                    while (n > 2 && measure(word.slice(0, n) + '-', size, 700) > space) n--;
-                    lines.push(word.slice(0, n) + '-'); word = word.slice(n);
+            // Titel in Zeilen teilen; zu lange Wörter werden getrennt
+            const words = s.title.split(/\s+/), wrap = size => {
+                const lines = [];
+                for (let word of words) {
+                    if (lines.length && measure(lines.at(-1) + ' ' + word, size, 700) <= space) { lines.push(lines.pop() + ' ' + word); continue; }
+                    while (measure(word, size, 700) > space && word.length > 3) {
+                        let n = word.length - 1;
+                        while (n > 2 && measure(word.slice(0, n) + '-', size, 700) > space) n--;
+                        lines.push(word.slice(0, n) + '-'); word = word.slice(n);
+                    }
+                    lines.push(word);
                 }
-                lines.push(word);
-            }
+                return lines;
+            };
+            // Schrift so gross, dass das längste Wort und alle Zeilen samt Zeit Platz haben, aber nicht unlesbar klein
+            let size = Math.min(Math.max(11, sh - 9), Math.max(15, Math.min(24, 24 * space / Math.max(...words.map(w => measure(w, 24, 700))))));
+            while (size > 15 && words.length > 1 && (wrap(size).length + 1) * size * 1.13 > sh - 6) size--;
+            const line = size * 1.13, lines = wrap(size);
             // Zeit auf einer Zeile, sonst auf zwei; in sehr schmalen Einträgen ohne Zeit
             const small = Math.min(21, size), half = Math.min(small, small * space / measure('00:00–', small));
             const time = measure(s.time, small) <= space ? [s.time] : half >= 14 ? [s.time.slice(0, 6), s.time.slice(6)] : [], step = time.length > 1 ? half : small;
