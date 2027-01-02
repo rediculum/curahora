@@ -2,6 +2,31 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.11.0 – 02.01.2027
+
+### Neu
+
+- Curahora hat ein eigenes Logo. Es steht in der Kopfzeile und im README, auch die Symbole für Browser-Tab und Startbildschirm sind neu.
+- Auf dem Startbildschirm des Telefons heisst die App «Curahora», unabhängig von der geöffneten Seite.
+
+### Geändert
+
+- Der Seitentitel steht neu in der Kopfzeile neben dem Menü, auf dem Telefon in der Mitte, und heisst gleich wie im Menü. Darunter bleibt mehr Platz für den Inhalt.
+- Beim Erfassen eines Einsatzes ist die Person des zuletzt erfassten Einsatzes vorgewählt, am selben Tag auch dessen Datum. Am nächsten Tag steht wieder das heutige Datum.
+- Im gedruckten Wochenplan sind die Tage durch kräftigere Linien getrennt.
+- Die PDFs haben einheitliche Dateinamen: «Wochenplan_Erika_Beispiel_KW43», «Jahresübersicht_Erika_Beispiel_2026», «Lohnabrechnung_Anna_Beispiel_202612» und «Statistik_2026_Curahora».
+- Das Hellblau der Farben für Rot-Grün-Blinde ist in der hellen Ansicht und im Druck etwas heller.
+
+### Entfernt
+
+- Schalter «Private Termine ausgefüllt»: Private Termine sind jetzt immer ausgefüllt, der gestrichelte Rand entfällt.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen. Neu dabei ist `templates/logo.svg`.
+- Eine bestehende Verknüpfung auf dem Startbildschirm behält Namen und Symbol, bis sie gelöscht und neu angelegt wird.
+- Installation und Konfiguration stehen neu in `docs/installation.md` statt im README.
+
 ## 1.10.0 – 02.01.2027
 
 ### Neu
