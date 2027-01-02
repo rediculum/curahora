@@ -570,3 +570,14 @@ html .switch input{appearance:none;position:relative;flex:none;width:2.9rem;min-
 @container (max-width:4.3rem){.plan .shift small{display:none}}
 @container (max-width:7rem){.plan .shift b{white-space:normal;text-overflow:clip;overflow-wrap:anywhere;hyphens:auto;line-height:1.2}}
 @container (max-width:2.8rem){.plan .shift b{margin-left:-.2rem;margin-right:-.25rem;font-size:.7rem}}
+/* Wochenplan drucken: nur der Plan, eine A4-Seite quer, immer helle Farben */
+.weeknav .printbtn{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;padding:0;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px}
+.weeknav .printbtn:hover{border-color:var(--accent)}
+@media screen and (max-width:700px){.weeknav{flex-wrap:wrap}.weeknav strong{order:-1;flex:1 0 100%}.weeknav a.step:not(.today),.weeknav .printbtn{flex:1}.weeknav a.step.today{flex:2}}
+.plan-title{display:none}
+@media print{
+body>.plan-title{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;height:12mm;color:#171a26}
+.plan-title h2{margin:0;font-size:1.4rem}
+body>.plan{--hour:calc(160mm / var(--hours));display:grid;box-shadow:none;color:#171a26;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.plan-head{height:13mm}
+}
