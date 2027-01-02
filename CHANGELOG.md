@@ -2,6 +2,22 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.6.1 – 02.01.2027
+
+### Behoben
+
+- Beim Speichern eines Einsatzes wird das Datum auch auf dem Server geprüft; ungültige Angaben werden mit einer Meldung abgelehnt.
+
+### Sicherheit
+
+- Andere Websites können die App nicht mehr einbetten.
+- Das Session-Cookie ist für JavaScript gesperrt, wird bei Anfragen fremder Seiten nicht mitgeschickt und bei HTTPS nur verschlüsselt übertragen.
+- Fehlerdetails erscheinen nur noch im Protokoll des Servers.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen.
+
 ## 1.6.0 – 29.12.2026
 
 ### Neu
