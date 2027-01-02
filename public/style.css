@@ -287,7 +287,7 @@ nav a.on{background:var(--accent);color:#fff}
 @media screen and (max-width:700px){.apptitle{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1rem .5rem;line-height:1.25}
 .apptitle .title{flex:0 0 100%;text-align:center}
 .apptitle .badge{display:none}
-.apptitle h1{font-size:clamp(.8rem,(100vw - 130px) / 13.8,1.2rem)}
+.apptitle h1{font-size:1.2rem}
 .apptitle .logo{flex:none;height:1.15rem}
 .apptitle .who{font-size:.85rem;max-width:calc(100% - 6rem)}
 .apptitle .who:empty{display:none}}
