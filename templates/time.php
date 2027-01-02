@@ -14,7 +14,6 @@ $old = $_SESSION['private_old'] ?? null; unset($_SESSION['private_old']);
 $val = fn(string $k, string $default): string => (string)($old[$k] ?? $private[$k] ?? $default);
 $clock = fn(string $k, string $default): string => isset($old[$k . '_h'], $old[$k . '_m']) ? $old[$k . '_h'] . ':' . $old[$k . '_m'] : ($private["time_$k"] ?? $default);
 ?>
-<h1><span class="badge"><?= icon('clock-outline') ?></span>Stunden erfassen</h1>
 <div class="kind"><a href="<?= e($base) ?>"<?= $kind ? '' : ' class=on aria-current=true' ?>>Einsatz</a><a href="<?= e($base) ?>&amp;kind=private"<?= $kind ? ' class=on aria-current=true' : '' ?>>Privater Termin</a></div>
 <?php if ($error && !$edit && !$private): ?><p role="alert"><?= e($error) ?></p><?php endif ?>
 <?php if ($kind): // Solange ein Termin im Fenster offen ist, bleibt dieses Formular leer

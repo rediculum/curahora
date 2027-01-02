@@ -1,6 +1,5 @@
 <?php // Ohne Auswahl gilt die erste Person der Liste, damit die Abrechnung sofort erscheint
 if (!$emp && preg_match('/value=(\d+)/', options(0, true), $first)) foreach ($employees as $x) if ($x['id'] == $first[1]) $emp = $x; ?>
-<h1><span class="badge"><?= icon('cash-multiple') ?></span>Lohnabrechnung erstellen</h1>
 <?php // Pfeile blättern monatsweise; auf dem Telefon steht über dem Monatsfeld die Kurzform
 $step = fn(string $by, string $arrow, string $label): string => '<a class="step" href="?p=payroll&amp;employee=' . (int)($emp['id'] ?? 0) . '&amp;month=' . (new DateTimeImmutable("$month-01"))->modify($by)->format('Y-m') . '" title="' . $label . '" aria-label="' . $label . '">' . icon($arrow) . '</a>'; ?>
 <form class="paynav"><input type=hidden name=p value=payroll><select name=employee aria-label="Person" onchange="this.form.submit()"><?= options(null, true) ?></select>

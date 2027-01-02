@@ -261,7 +261,6 @@ nav{position:relative;display:flex;align-items:center;gap:.4rem;background:var(-
 #menu-toggle:hover,#theme:hover,nav.open #menu-toggle{background:var(--line)}
 #menu-toggle .icon:last-child,nav.open #menu-toggle .icon:first-child{display:none}
 nav.open #menu-toggle .icon:last-child{display:inline}
-.apptitle{flex:1;min-width:0;text-align:center;font-weight:700;font-size:clamp(.9rem,4.5vw,1.05rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #theme svg{display:none;width:1.35rem;height:1.35rem;fill:currentColor}
 #theme[data-value=auto] svg[data-mode=auto],#theme[data-value=light] svg[data-mode=light],#theme[data-value=dark] svg[data-mode=dark]{display:block}
 #menu{display:none;position:absolute;z-index:10;top:calc(100% + .4rem);left:0;width:16rem;max-width:100%;flex-direction:column;gap:.2rem;padding:.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px rgb(0 0 0/.22)}
@@ -271,11 +270,19 @@ nav a:hover{background:var(--line)}
 nav a.on{background:var(--accent);color:#fff}
 }
 @media print{nav{display:none}}
-@media screen and (min-width:701px){.apptitle{font-size:1.5rem}}
-/* Name der betreuten Person im Titel: am Computer daneben, am Handy darunter */
-.apptitle .who{font-weight:400}
-@media screen and (min-width:701px){.apptitle .who::before{content:"– "}}
-@media screen and (max-width:700px){.apptitle{white-space:normal;line-height:1.2}.apptitle .who{display:block;font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* Seitentitel in der Kopfzeile: am Computer links mit Symbol, der Name rechts; am Handy mittig, der Name darunter */
+@media screen{nav{margin-bottom:1rem}
+.apptitle{flex:1;min-width:0}
+.apptitle h1,.apptitle .who{display:block;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apptitle .who{opacity:.75}}
+@media screen and (min-width:701px){.apptitle{display:flex;align-items:center;gap:.65rem;padding-right:.5rem}
+.apptitle h1{flex:none;font-size:1.4rem}
+.apptitle .who{margin-left:auto}
+.apptitle .app{display:none}}
+@media screen and (max-width:700px){.apptitle{text-align:center;line-height:1.25}
+.apptitle .badge{display:none}
+.apptitle h1{font-size:clamp(.8rem,(100vw - 130px) / 13.8,1.2rem)}
+.apptitle .who{font-size:.85rem}}
 /* Popup zum Bearbeiten eines Einsatzes */
 #hours-dialog{width:min(26rem,calc(100vw - 1.5rem))}
 #hours-dialog select{width:100%}
@@ -516,7 +523,7 @@ html form.paynav{flex-wrap:wrap}
 .payactions>button.printbtn{display:grid;place-items:center;width:2.75rem;padding:0}
 @media screen and (max-width:700px){.paynav .payactions{flex:1 0 100%}.payactions>button:first-child{flex:1}}
 /* Stunden erfassen und Statistik erscheinen ohne Einblenden */
-body>form.newhours,body>h1:has(~form.newhours),body>form.statsfilter,body>h1:has(~form.statsfilter){animation:none}
+body>form.newhours,body>form.statsfilter{animation:none}
 /* «Heute» führt zur aktuellen Woche zurück */
 .weeknav a.step.today{width:auto;padding:0 .9rem;text-decoration:none;font-weight:600}
 .weeknav a.step:hover{border-color:var(--accent)}

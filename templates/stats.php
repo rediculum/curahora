@@ -67,7 +67,6 @@ $bars = function (array $items): string {
     return $out . '</div>';
 };
 ?>
-<h1><span class="badge"><?= icon('chart-box-outline') ?></span>Statistik</h1>
 <form class="statsfilter"><input type=hidden name=p value=stats><input type=hidden name=person value="<?= $person ?>"><label>Jahr <select name=year onchange="this.form.submit()"><?php foreach ($years as $y): ?><option<?= $y == $year ? ' selected' : '' ?>><?= e($y) ?></option><?php endforeach ?></select></label>
 <label>Zeitraum <select name=range onchange="this.form.submit()"><option value="">Ganzes Jahr</option><?php for ($m = 1; $m <= 12; $m++): $v = sprintf('%02d', $m); ?><option value="<?= $v ?>"<?= $v === $range ? ' selected' : '' ?>><?= month_name("$year-$v") ?></option><?php endfor ?></select></label>
 <?php if ($yearRows): ?><button type="button" class="printbtn" onclick="window.print()" title="Drucken / als PDF speichern" aria-label="Drucken / als PDF speichern"><?= icon('printer') ?></button><?php endif ?></form>

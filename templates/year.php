@@ -52,7 +52,6 @@ $meter = function (string $name, int $gross, int $max, int $rate = 0, ?int $free
 $employer = implode(', ', array_filter([$set['employer_name'], $set['employer_address']], 'strlen'));
 ?>
 <style>@media print{@page{size:A4;margin:8mm 15mm}}</style>
-<h1><span class="badge"><?= icon('calendar-month') ?></span>Jahresübersicht</h1>
 <form class="statsfilter"><input type=hidden name=p value=year><label>Jahr <select name=year onchange="this.form.submit()"><?php foreach ($years as $y): ?><option<?= $y == $year ? ' selected' : '' ?>><?= e($y) ?></option><?php endforeach ?></select></label>
 <?php if ($data): ?><button type="button" class="printbtn" onclick="window.print()" title="Drucken / als PDF speichern" aria-label="Drucken / als PDF speichern"><?= icon('printer') ?></button><?php endif ?></form>
 <?php if (!$data): ?><p>Für <?= e($year) ?> sind keine Stunden erfasst.</p><?php else: ?>
