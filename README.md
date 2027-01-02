@@ -1,4 +1,4 @@
-# Curahora
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-dunkel.svg"><img src="docs/logo.svg" alt="Curahora" width="420"></picture></h1>
 
 *Curahora* (lat. *cura* = Fürsorge, *hora* = Stunde): Zeiterfassung und Lohnabrechnung für die private Betreuung.
 
@@ -84,3 +84,4 @@ Die Versionen bis 1.4.0 wurden unter der MIT-Lizenz veröffentlicht und bleiben 
 
 - Icons: [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache-Lizenz 2.0)
 - Schrift: Roboto, wird im Browser von Google Fonts geladen
+- Schriftzug im Logo: auf Grundlage von [Nunito](https://github.com/googlefonts/nunito) (SIL Open Font License 1.1)

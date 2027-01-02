@@ -270,19 +270,27 @@ nav a:hover{background:var(--line)}
 nav a.on{background:var(--accent);color:#fff}
 }
 @media print{nav{display:none}}
-/* Seitentitel in der Kopfzeile: am Computer links mit Symbol, der Name rechts; am Handy mittig, der Name darunter */
+/* Kopfzeile: am Computer links Symbol und Seitentitel, in der Mitte das Logo, rechts der Name; am Handy Logo und Name unter dem Titel */
+.logo{display:block;--l1:#3b82f6;--l2:#1d4ed8;--l3:#1d4ed8;--l4:#f2647c;--l5:#1d4ed8}
+:root[data-theme=dark] .logo{--l1:#7db4ff;--l2:#4b87f5;--l3:#a9ccff;--l4:#ff7d92;--l5:#7db4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{--l1:#7db4ff;--l2:#4b87f5;--l3:#a9ccff;--l4:#ff7d92;--l5:#7db4ff}}
+.logo .l1{stop-color:var(--l1)}.logo .l2{stop-color:var(--l2)}.logo .l3{stroke:var(--l3)}.logo .l4{fill:var(--l4)}.logo .l5{fill:var(--l5)}
 @media screen{nav{margin-bottom:1rem}
 .apptitle{flex:1;min-width:0}
-.apptitle h1,.apptitle .who{display:block;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apptitle h1,.apptitle .who{display:block;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .apptitle .who{opacity:.75}}
-@media screen and (min-width:701px){.apptitle{display:flex;align-items:center;gap:.65rem;padding-right:.5rem}
-.apptitle h1{flex:none;font-size:1.4rem}
-.apptitle .who{margin-left:auto}
-.apptitle .app{display:none}}
-@media screen and (max-width:700px){.apptitle{text-align:center;line-height:1.25}
+@media screen and (min-width:701px){.apptitle{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);align-items:center;gap:1rem}
+.apptitle .title{display:flex;align-items:center;gap:.65rem}
+.apptitle h1{font-size:1.4rem}
+.apptitle .logo{height:2rem}
+.apptitle .who{text-align:right}}
+@media screen and (max-width:700px){.apptitle{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1rem .5rem;line-height:1.25}
+.apptitle .title{flex:0 0 100%;text-align:center}
 .apptitle .badge{display:none}
 .apptitle h1{font-size:clamp(.8rem,(100vw - 130px) / 13.8,1.2rem)}
-.apptitle .who{font-size:.85rem}}
+.apptitle .logo{flex:none;height:1.15rem}
+.apptitle .who{font-size:.85rem;max-width:calc(100% - 6rem)}
+.apptitle .who:empty{display:none}}
 /* Popup zum Bearbeiten eines Einsatzes */
 #hours-dialog{width:min(26rem,calc(100vw - 1.5rem))}
 #hours-dialog select{width:100%}
