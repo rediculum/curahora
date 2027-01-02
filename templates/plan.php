@@ -51,7 +51,7 @@ $step = fn(string $weeks, string $arrow, string $label): string => '<a class="st
 <div class="weeknav"><?= $step('-1 week', 'chevron-left', 'Vorherige Woche') ?><strong>KW <?= (int)$monday->format('W') ?> · <?= $range ?></strong><?= $step('+1 week', 'chevron-right', 'Nächste Woche') ?><a class="step today" href="?p=time<?= e($kind) ?>" title="Zur aktuellen Woche">Heute</a><button type="button" class="printbtn" onclick="window.print()" title="Drucken / als PDF speichern" aria-label="Drucken / als PDF speichern"><?= icon('printer') ?></button></div>
 <?php // Kopf und Querformat gelten nur für den Ausdruck ?>
 <style>@media print{@page{size:A4 landscape;margin:10mm}}</style>
-<div class="plan-title"><h2>Wochenplan KW <?= (int)$monday->format('W') ?></h2><span><?= $range ?><?= trim($set['employer_name']) !== '' ? ' · Betreuung ' . e(trim($set['employer_name'])) : '' ?></span></div>
+<div class="plan-title"><span></span><h2>Wochenplan KW <?= (int)$monday->format('W') ?></h2><span><?= trim($set['employer_name']) !== '' ? 'Betreuung ' . e(trim($set['employer_name'])) : '' ?></span></div>
 
 <div class="plan" style="--hours:<?= $last - $first ?>">
 <div class="plan-times"><div class="plan-head"></div><div class="plan-body"><?php for ($h = $first; $h < $last; $h++): ?><span><?= sprintf('%02d:00', $h) ?></span><?php endfor ?></div></div>
@@ -63,6 +63,7 @@ $step = fn(string $weeks, string $arrow, string $label): string => '<a class="st
 <?php endforeach ?>
 </div>
 
+<p class="plan-foot">Curahora <?= APP_VERSION ?></p>
 <div class="plan-list"><?php foreach ($days as $i => $items): if (!$items) continue; ?>
 <div class="day"><h2><?= $weekdays[$i] ?>, <?= $date($monday->modify("+$i days")) ?></h2>
 <?php foreach ($items as $r): ?><a class="<?= trim($r['class']) ?>" href="<?= e($r['link']) ?>" style="--c:<?= $r['c'] ?>"><span><?= $r['f'] . '–' . $r['t'] ?></span><b><?= e($r['name']) ?></b></a><?php endforeach ?></div>

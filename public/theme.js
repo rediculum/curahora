@@ -95,3 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const input = document.querySelector('.paynav input[type=month]');
     input?.addEventListener('click', () => { try { input.showPicker(); } catch (e) {} });
 });
+
+// Wochenplan drucken: Einträge sind im PDF keine Links
+addEventListener('beforeprint', () => document.querySelectorAll('.plan a[href]').forEach(a => { a.dataset.href = a.getAttribute('href'); a.removeAttribute('href'); }));
+addEventListener('afterprint', () => document.querySelectorAll('.plan a[data-href]').forEach(a => { a.setAttribute('href', a.dataset.href); delete a.dataset.href; }));
