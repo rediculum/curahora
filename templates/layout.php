@@ -1,6 +1,7 @@
 <!doctype html><html lang="de-CH"<?= $colorblind ? ' data-palette="colorblind"' : '' ?>><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= $page === 'stats' ? e(file_title('Statistik', preg_match('/^\d{4}$/D', $_GET['year'] ?? '') ? $_GET['year'] : date('Y'), 'Curahora')) : ($page === 'payroll' && $emp ? e(file_title('Lohnabrechnung', $emp['name'], str_replace('-', '', $month)))
     : ($page === 'time' ? e(file_title('Wochenplan', $set['employer_name'], 'KW' . week_monday($_GET['week'] ?? '')->format('W')))
     : ($page === 'year' ? e(file_title('Jahresübersicht', $set['employer_name'], overview_year($_GET['year'] ?? ''))) : 'Curahora'))) ?></title>
+<meta name="application-name" content="Curahora"><meta name="apple-mobile-web-app-title" content="Curahora">
 <link rel="icon" href="favicon.ico?v=<?= APP_VERSION ?>" sizes="48x48"><link rel="icon" href="favicon.svg?v=<?= APP_VERSION ?>" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=<?= APP_VERSION ?>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
