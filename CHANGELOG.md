@@ -2,6 +2,23 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.8.0 – 02.01.2027
+
+### Neu
+
+- Hellgrau und Dunkelgrau in der Farbauswahl für Personen und private Termine
+- Schalter «Private Termine ausgefüllt» in der Verwaltung: farbige Fläche statt gestrichelter Rand
+- Druckknopf neben «Heute»: der Wochenplan als A4-Seite im Querformat, zum Drucken oder als PDF
+
+### Geändert
+
+- Der Wochenplan nutzt am Computer die Breite des Bildschirms. Stehen mehrere Einträge nebeneinander, läuft der Titel über mehrere Zeilen; in ganz schmalen entfällt die Zeitangabe.
+- Die Farben für Rot-Grün-Blinde sind auf sechs gut unterscheidbare beschränkt: Hellblau, Dunkelblau, Gelb, Braun, Hellgrau und Dunkelgrau. Andere gespeicherte Farben werden mit einer davon angezeigt und bleiben für die normale Palette erhalten.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen.
+
 ## 1.7.0 – 02.01.2027
 
 ### Neu
