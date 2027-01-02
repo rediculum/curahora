@@ -2,6 +2,17 @@
 
 Alle nennenswerten Änderungen an Curahora. Die Versionsnummern folgen Semantic Versioning.
 
+## 1.9.0 – 02.01.2027
+
+### Neu
+
+- Statusseite `/?p=health` für die Überwachung, zum Beispiel mit Uptime Kuma: 200 und «OK», wenn PHP und Datenbank funktionieren, sonst 503. Das nginx-Beispiel im README gibt sie unter `/health` ohne Passwort frei.
+
+### Hinweise zum Update
+
+- Die Datenbank bleibt unverändert; es genügt, die Programmdateien zu ersetzen. Neu dabei ist `src/health.php`.
+- Für `/health` den neuen Abschnitt aus dem nginx-Beispiel übernehmen und nginx neu laden.
+
 ## 1.8.0 – 02.01.2027
 
 ### Neu
