@@ -37,3 +37,8 @@ function week_monday(mixed $day): DateTimeImmutable {
 }
 // Seitentitel, der beim Speichern als PDF zum Dateinamen wird, z. B. «Wochenplan_Erika_Beispiel_KW43»
 function file_title(string ...$parts): string { return preg_replace('/\s+/u', '_', implode('_', array_filter(array_map('trim', $parts), 'strlen'))); }
+
+// Jahr der Jahresübersicht: das gewünschte, sonst das laufende, im Januar noch das Vorjahr
+function overview_year(mixed $year): string {
+    return is_string($year) && preg_match('/^\d{4}$/D', $year) ? $year : (string)(date('Y') - (date('n') === '1' ? 1 : 0));
+}

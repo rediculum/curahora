@@ -2,8 +2,8 @@
 // Jahresübersicht für die Lohndeklaration: nur Frankenbeträge, je Person alle zwölf Monate.
 // Die Monatswerte stammen aus derselben Berechnung wie die Abrechnungen.
 $years = array_column(q('SELECT DISTINCT substr(day,1,4) y FROM hours'), 'y');
-$default = date('n') === '1' ? (string)(date('Y') - 1) : date('Y');
-$year = preg_match('/^\d{4}$/', $_GET['year'] ?? '') ? $_GET['year'] : $default;
+$default = overview_year('');
+$year = overview_year($_GET['year'] ?? '');
 $years = array_unique([...$years, $default, $year]); rsort($years);
 
 // Spalten: Bruttolohn, AHV/IV/EO, ALV, Quellensteuer, NBU, Nettolohn (NBU nur, wenn im Jahr abgezogen)
