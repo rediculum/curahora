@@ -30,3 +30,10 @@ function swatches(int $selected): string {
     }
     return $out . '</fieldset>';
 }
+// Montag der gewünschten Woche, bei ungültiger Angabe der aktuellen
+function week_monday(mixed $day): DateTimeImmutable {
+    $valid = is_string($day) && preg_match('/^20\d\d-\d\d-\d\d$/D', $day) && strtotime($day);
+    return (new DateTimeImmutable($valid ? $day : date('Y-m-d')))->modify('monday this week');
+}
+// Seitentitel, der beim Speichern als PDF zum Dateinamen wird, z. B. «Wochenplan_Erika_Beispiel_KW43»
+function file_title(string ...$parts): string { return preg_replace('/\s+/u', '_', implode('_', array_filter(array_map('trim', $parts), 'strlen'))); }

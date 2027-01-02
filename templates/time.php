@@ -3,9 +3,7 @@
 $edit = q('SELECT * FROM hours WHERE id=?', [(int)($_GET['edit'] ?? 0)])[0] ?? null;
 $private = $edit ? null : q('SELECT * FROM appointments WHERE id=?', [(int)($_GET['private'] ?? 0)])[0] ?? null;
 // Gezeigt wird die Woche aus der Adresse, sonst die des bearbeiteten Eintrags, sonst die aktuelle
-$requested = $_GET['week'] ?? $edit['day'] ?? $private['day'] ?? '';
-$week = preg_match('/^20\d\d-\d\d-\d\d$/D', $requested) && strtotime($requested) ? $requested : date('Y-m-d');
-$monday = (new DateTimeImmutable($week))->modify('monday this week');
+$monday = week_monday($_GET['week'] ?? $edit['day'] ?? $private['day'] ?? '');
 // Umschalter über dem Formular: «Einsatz» oder «Privater Termin»; die Wahl bleibt beim Blättern erhalten
 $kind = ($_GET['kind'] ?? '') === 'private' ? '&kind=private' : '';
 $base = '?p=time&week=' . $monday->format('Y-m-d');
