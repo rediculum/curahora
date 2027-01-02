@@ -20,6 +20,16 @@ function ahv_ok(string $n): bool {
     for ($i = 0; $i < 12; $i++) $sum += (int)$n[$i] * ($i % 2 ? 3 : 1);
     return (10 - $sum % 10) % 10 === (int)$n[12];
 }
+// Datum und Zeiten aus dem Formular und eine Fehlermeldung, falls etwas nicht stimmt
+function posted_times(): array {
+    $day = (string)($_POST['day'] ?? '');
+    $from = ($_POST['from_h'] ?? '') . ':' . ($_POST['from_m'] ?? ''); $to = ($_POST['to_h'] ?? '') . ':' . ($_POST['to_m'] ?? '');
+    $valid = '/^([01]\d|2[0-3]):(00|15|30|45)$/D';
+    $error = null;
+    if (import_day($day) !== $day) $error = 'Nicht gespeichert: Das Datum ist ungültig.';
+    elseif (!preg_match($valid, $from) || !preg_match($valid, $to) || $to <= $from) $error = 'Nicht gespeichert: Die Endzeit muss nach der Anfangszeit liegen.';
+    return [$day, $from, $to, $error];
+}
 function e($v): string { return htmlspecialchars((string)$v); }
 function chf(int $r): string { return number_format($r / 100, 2, '.', "'"); }
 $set = array_column(q('SELECT * FROM settings'), 'v', 'k');
@@ -58,12 +68,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         else q('INSERT INTO employees(name,street,zip,city,iban,rate,ahv,birthday,nbu,color) VALUES(?,?,?,?,?,?,?,?,?,?)', $v);
         }
     } elseif ($a === 'hours') {
-        $from = ($_POST['from_h'] ?? '') . ':' . ($_POST['from_m'] ?? ''); $to = ($_POST['to_h'] ?? '') . ':' . ($_POST['to_m'] ?? '');
-        $valid = '/^([01]\d|2[0-3]):(00|15|30|45)$/';
-        $day = (string)($_POST['day'] ?? '');
-        if (import_day($day) !== $day) {
-            $_SESSION['error'] = 'Nicht gespeichert: Das Datum ist ungültig.';
-        } elseif (preg_match($valid, $from) && preg_match($valid, $to) && $to > $from) {
+        [$day, $from, $to, $error] = posted_times();
+        if ($error) {
+            $_SESSION['error'] = $error;
+        } else {
             $h = (strtotime("1970-01-01 $to UTC") - strtotime("1970-01-01 $from UTC")) / 3600;
             // Neue Einträge erhalten den aktuellen Stundensatz; bestehende behalten ihren,
             // ausser er wird im Formular geändert oder der Eintrag einer anderen Person zugeordnet
@@ -87,9 +95,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 q('INSERT INTO hours(employee_id,day,hours,time_from,time_to,rate,pct_ahv,pct_alv,pct_qst,pct_nbu) VALUES(?,?,?,?,?,?,?,?,?,?)',
                     [$_POST['employee'], $day, $h, $from, $to, $current, ...current_rates((int)$_POST['employee'])]);
             }
-        } else {
-            $_SESSION['error'] = 'Nicht gespeichert: Die Endzeit muss nach der Anfangszeit liegen.';
         }
+    } elseif ($a === 'private') {
+        [$day, $from, $to, $error] = posted_times();
+        $title = trim((string)($_POST['title'] ?? ''));
+        if ($title === '' || !preg_match('/^.{1,100}$/Dsu', $title)) $error = 'Nicht gespeichert: Der Titel muss 1 bis 100 Zeichen lang sein.';
+        $v = [$title, $day, $from, $to, color_value($_POST['color'] ?? null)];
+        if ($error) { $_SESSION['error'] = $error; $_SESSION['private_old'] = $_POST; }
+        elseif (!empty($_POST['id'])) q('UPDATE appointments SET title=?,day=?,time_from=?,time_to=?,color=? WHERE id=?', [...$v, $_POST['id']]);
+        else q('INSERT INTO appointments(title,day,time_from,time_to,color) VALUES(?,?,?,?,?)', $v);
     } elseif ($a === 'import_preview') {
         unset($_SESSION['import']);
         $file = $_FILES['csv'] ?? null;
@@ -111,6 +125,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         q('UPDATE employees SET active=0 WHERE id=?', [$_POST['id']]);
     } elseif ($a === 'delete') {
         q('DELETE FROM hours WHERE id=?', [$_POST['id']]);
+    } elseif ($a === 'delete_private') {
+        q('DELETE FROM appointments WHERE id=?', [$_POST['id']]);
     } elseif ($a === 'template') {
         q("UPDATE settings SET v=? WHERE k='template'", [(string)$_POST['template']]);
     } elseif ($a === 'limit') {
@@ -140,14 +156,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     // Nach dem Speichern den Bearbeitungsmodus verlassen, Filter und Monat behalten
     parse_str($_SERVER['QUERY_STRING'] ?? '', $query);
-    if (!isset($_SESSION['error'])) unset($query['edit']);
+    if (!isset($_SESSION['error'])) unset($query['edit'], $query['private']);
     if (!isset($_SESSION['limit_error'])) unset($query['limit']);
-    // Nach dem Erfassen oder Ändern die Woche des Einsatzes zeigen
-    if ($a === 'hours' && !isset($_SESSION['error']) && preg_match('/^20\d\d-\d\d-\d\d$/D', $_POST['day'] ?? '')) $query['week'] = $_POST['day'];
+    // Nach dem Erfassen oder Ändern die Woche des Einsatzes oder Termins zeigen
+    if (($a === 'hours' || $a === 'private') && !isset($_SESSION['error']) && preg_match('/^20\d\d-\d\d-\d\d$/D', $_POST['day'] ?? '')) $query['week'] = $_POST['day'];
     // Kurze Rückmeldung, sofern nichts beanstandet wurde
     $done = match ($a) {
         'hours' => empty($_POST['id']) ? 'Einsatz am ' . date('d.m.Y', (int)strtotime($day)) . ' gespeichert.' : 'Einsatz geändert.',
         'delete' => 'Einsatz gelöscht.',
+        'private' => empty($_POST['id']) ? 'Termin am ' . date('d.m.Y', (int)strtotime($day)) . ' gespeichert.' : 'Termin geändert.',
+        'delete_private' => 'Termin gelöscht.',
         'employee' => 'Person gespeichert.',
         'delete_employee' => 'Person gelöscht.',
         'settings' => 'Einstellungen gespeichert.',

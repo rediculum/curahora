@@ -60,6 +60,12 @@ if (!in_array('color', array_column(q('PRAGMA table_info(employees)'), 'name'), 
     $db->exec('COMMIT');
 }
 
+// Seit 1.7: private Termine, getrennt von den Einsätzen und damit ohne Einfluss auf Lohn und Statistik
+if (!in_array('appointments', $tables, true)) {
+    $db->exec('CREATE TABLE IF NOT EXISTS appointments(id INTEGER PRIMARY KEY, title TEXT NOT NULL, day TEXT NOT NULL,
+        time_from TEXT NOT NULL, time_to TEXT NOT NULL, color INTEGER NOT NULL DEFAULT 0)');
+}
+
 // Farbe aus einem Formular, immer 0 bis 7
 function color_value(mixed $v): int { return is_string($v) && preg_match('/^[0-7]$/D', $v) ? (int)$v : 0; }
 // Vorschlag für eine neue Person: die bei aktiven Personen am seltensten gewählte Farbe

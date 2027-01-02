@@ -529,3 +529,16 @@ html .swatches input{appearance:none;flex:none;display:grid;place-items:center;w
 .swatches input:checked::before{content:"✓";color:#fff;font:700 1rem/1 sans-serif;text-shadow:0 0 2px #000,0 0 2px #000}
 .swatches input:focus-visible{outline-offset:5px}
 .dot{display:inline-block;width:.85rem;height:.85rem;margin-right:.55rem;border-radius:50%;background:var(--c);vertical-align:-1px}
+/* Private Termine: Umschalter, Formular und gestrichelter Rahmen im Plan */
+.kind{display:inline-flex;gap:.25rem;margin:0 0 .7rem;padding:.25rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.kind a{padding:.45rem 1rem;border-radius:9px;color:inherit;font-weight:600;text-align:center;text-decoration:none}
+.kind a.on{background:var(--accent);color:#fff}
+.plan .shift.private{border:2px dashed var(--c);background:var(--card);line-height:1.25}
+.plan .shift.private b{margin-top:-.05rem}
+.plan-list a.private{border:2px dashed var(--c);background:none}
+.plan-list a b{min-width:0;overflow-wrap:anywhere}
+@media screen and (min-width:701px){.newhours.private .swatches{flex:0 0 auto;max-width:9.5rem}}
+@media screen and (max-width:700px){
+.kind{display:flex}.kind a{flex:1}
+html .newhours.private>label,html .newhours.private>.swatches{grid-column:1/-1}
+.newhours .swatches,#hours-dialog .swatches{justify-content:space-between;gap:.2rem}}
