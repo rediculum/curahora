@@ -581,6 +581,8 @@ body>.plan-title{display:grid;grid-template-columns:1fr auto 1fr;align-items:bas
 .plan-title span:last-child{text-align:right}
 body>.plan{--hour:calc(153mm / var(--hours));display:grid;box-shadow:none;color:#171a26;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .plan-head{height:13mm}
+/* Kräftigere Linien zwischen den Tagen */
+.plan>div+div{border-left:1.5px solid #a9b0c0}
 /* Jede zweite Stunde leicht getönt */
 .plan-body{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--hour) - 1px),var(--line) calc(var(--hour) - 1px),var(--line) var(--hour)),repeating-linear-gradient(to bottom,#f1f4f9 0,#f1f4f9 var(--hour),#fff var(--hour),#fff calc(var(--hour) * 2))}
 /* Das blasse Orange wirkt auf Papier rosa, darum ein gelberer Ton */
