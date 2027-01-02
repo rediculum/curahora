@@ -13,7 +13,7 @@ foreach ($employees as $x) $names[$x['id']] = $firsts[strtok($x['name'], ' ')] >
 // Einsätze und private Termine in einer gemeinsamen, nach Zeit sortierten Liste
 $entries = array_map(fn($r) => $r + ['name' => $names[$r['id']], 'c' => $color[$r['id']], 'class' => '', 'link' => "$list&edit={$r['entry']}"], $hours);
 foreach (q('SELECT id, title, day, time_from f, time_to t, color FROM appointments WHERE day BETWEEN ? AND ?', [$monday->format('Y-m-d'), $sunday->format('Y-m-d')]) as $r)
-    $entries[] = $r + ['name' => $r['title'], 'c' => "var(--s{$r['color']})", 'class' => ' private', 'link' => "$list&private={$r['id']}"];
+    $entries[] = $r + ['name' => $r['title'], 'c' => color_var((int)$r['color']), 'class' => ' private', 'link' => "$list&private={$r['id']}"];
 usort($entries, fn($a, $b) => [$a['day'], $a['f'], $a['t']] <=> [$b['day'], $b['f'], $b['t']]);
 
 // Raster von 8 bis 18 Uhr, bei früheren oder späteren Einsätzen grösser

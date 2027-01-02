@@ -542,11 +542,13 @@ html .swatches input{appearance:none;flex:none;display:grid;place-items:center;w
 .kind{display:flex}.kind a{flex:1}
 html .newhours.private>label,html .newhours.private>.swatches{grid-column:1/-1}
 html fieldset.swatches{display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;gap:.5rem}}
-/* Farben für Rot-Grün-Blinde: unterscheiden sich auch in der Helligkeit, Flächen etwas kräftiger */
-:root[data-palette=colorblind]{--fill:30%;--s0:#306fec;--s1:#df853b;--s2:#54a6a8;--s3:#f1c916;--s4:#aa4298;--s5:#3f7712;--s6:#3b0099;--s7:#530309;--s8:#c8c8c8;--s9:#4c4c4c}
-:root[data-palette=colorblind][data-theme=dark]{--s0:#319cfc;--s1:#f9a252;--s2:#7ccdc7;--s3:#f7e040;--s4:#e15bbf;--s5:#4f950f;--s6:#7233bb;--s7:#863734;--s8:#eeeeee;--s9:#787878}
-@media(prefers-color-scheme:dark){:root[data-palette=colorblind]:not([data-theme=light]){--s0:#319cfc;--s1:#f9a252;--s2:#7ccdc7;--s3:#f7e040;--s4:#e15bbf;--s5:#4f950f;--s6:#7233bb;--s7:#863734;--s8:#eeeeee;--s9:#787878}}
-@media print{html:root:root[data-palette=colorblind]{--s0:#306fec;--s1:#df853b;--s2:#54a6a8;--s3:#f1c916;--s4:#aa4298;--s5:#3f7712;--s6:#3b0099;--s7:#530309;--s8:#c8c8c8;--s9:#4c4c4c}}
+/* Farben für Rot-Grün-Blinde: nur sechs, auch in der Helligkeit verschieden, Flächen etwas kräftiger */
+:root[data-palette=colorblind]{--fill:30%;--s0:#003a8c;--s1:#5c2b13;--s2:#3f93f7;--s3:#efce22;--s8:#b2b2b2;--s9:#707070}
+:root[data-palette=colorblind][data-theme=dark]{--s0:#294fce;--s1:#8a421e;--s2:#7ac4fd;--s3:#dec504;--s8:#eeeeee;--s9:#888888}
+@media(prefers-color-scheme:dark){:root[data-palette=colorblind]:not([data-theme=light]){--s0:#294fce;--s1:#8a421e;--s2:#7ac4fd;--s3:#dec504;--s8:#eeeeee;--s9:#888888}}
+@media print{html:root:root[data-palette=colorblind]{--s0:#003a8c;--s1:#5c2b13;--s2:#3f93f7;--s3:#efce22;--s8:#b2b2b2;--s9:#707070}}
+@media screen and (min-width:701px){:root[data-palette=colorblind] .newhours.private .swatches{max-width:6.5rem}}
+@media screen and (max-width:700px){:root[data-palette=colorblind] fieldset.swatches{grid-template-columns:repeat(6,1fr)}}
 form.palette{align-items:center;justify-content:space-between}
 label.switch{display:flex;align-items:center;gap:.7rem;cursor:pointer}
 html .switch input{appearance:none;position:relative;flex:none;width:2.9rem;min-width:0;height:1.7rem;min-height:0;margin:0;padding:0;border:0;border-radius:1rem;background:color-mix(in srgb,var(--text) 35%,var(--card));cursor:pointer}

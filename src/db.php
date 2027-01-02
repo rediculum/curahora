@@ -67,12 +67,18 @@ if (!in_array('appointments', $tables, true)) {
 }
 
 // Farben werden als Nummer gespeichert, --s0 bis --s9 im Stylesheet
-const COLORS = 10;
+const COLOR_NAMES = ['Blau', 'Orange', 'Türkis', 'Gelb', 'Rosa', 'Grün', 'Violett', 'Rot', 'Hellgrau', 'Dunkelgrau'];
+// Für Rot-Grün-Blinde sind nur sechs Farben wählbar; die übrigen erscheinen in einer davon,
+// gespeichert bleibt die ursprüngliche Nummer
+const COLORBLIND_NAMES = [2 => 'Hellblau', 0 => 'Dunkelblau', 3 => 'Gelb', 1 => 'Braun', 8 => 'Hellgrau', 9 => 'Dunkelgrau'];
+const COLORBLIND_SHOWN = [4 => 8, 5 => 1, 6 => 0, 7 => 9];
+function color_names(): array { global $colorblind; return $colorblind ? COLORBLIND_NAMES : COLOR_NAMES; }
+function shown_color(int $c): int { global $colorblind; return $colorblind ? COLORBLIND_SHOWN[$c] ?? $c : $c; }
 // Farbe aus einem Formular, immer eine gültige Nummer
 function color_value(mixed $v): int { return is_string($v) && preg_match('/^\d$/D', $v) ? (int)$v : 0; }
-// Vorschlag für eine neue Person: die bei aktiven Personen am seltensten gewählte Farbe
+// Vorschlag für eine neue Person: die bei aktiven Personen am seltensten gezeigte Farbe
 function next_color(): int {
-    $count = array_fill(0, COLORS, 0);
-    foreach (q('SELECT color FROM employees WHERE active=1') as $x) $count[$x['color']]++;
+    $count = array_fill_keys(array_keys(color_names()), 0);
+    foreach (q('SELECT color FROM employees WHERE active=1') as $x) $count[shown_color((int)$x['color'])]++;
     return array_search(min($count), $count, true);
 }

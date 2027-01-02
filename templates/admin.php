@@ -10,7 +10,7 @@ $val = fn(string $k) => $old[$k] ?? ($k === 'rate' ? ($edit ? $edit['rate'] / 10
 <h1><span class="badge"><?= icon('account-group') ?></span>Mitarbeitende verwalten</h1>
 <table class="entries staff"><?php if ($list): ?>
 <tr class="columns"><th>Name<th>Strasse<th>PLZ<th>Ort<th><span class="sr-only">Aktionen</span><?php endif ?><?php foreach ($list as $x): ?>
-<tr><td><i class="dot" style="--c:var(--s<?= $x['color'] ?>)"></i><?= e($x['name']) ?><td data-label="Strasse"><?= e($x['street']) ?><td data-label="PLZ"><?= e($x['zip']) ?><td data-label="Ort"><?= e($x['city']) ?><td><div class=actions><button type="button" class="info" data-open="info-<?= $x['id'] ?>" title="Details" aria-label="Details zu <?= e($x['name']) ?>"><?= icon('information-outline') ?></button><a class=edit href="?p=admin&amp;edit=<?= $x['id'] ?>" title="Bearbeiten" aria-label="Bearbeiten"><?= icon('pencil-outline') ?></a><?= form('delete_employee') ?><input type=hidden name=id value=<?= $x['id'] ?>><button onclick="return confirm('Wirklich löschen? Erfasste Stunden bleiben erhalten.')" class=del title="Löschen" aria-label="Löschen"><?= icon('trash-can-outline') ?></button></form></div>
+<tr><td><i class="dot" style="--c:<?= color_var((int)$x['color']) ?>"></i><?= e($x['name']) ?><td data-label="Strasse"><?= e($x['street']) ?><td data-label="PLZ"><?= e($x['zip']) ?><td data-label="Ort"><?= e($x['city']) ?><td><div class=actions><button type="button" class="info" data-open="info-<?= $x['id'] ?>" title="Details" aria-label="Details zu <?= e($x['name']) ?>"><?= icon('information-outline') ?></button><a class=edit href="?p=admin&amp;edit=<?= $x['id'] ?>" title="Bearbeiten" aria-label="Bearbeiten"><?= icon('pencil-outline') ?></a><?= form('delete_employee') ?><input type=hidden name=id value=<?= $x['id'] ?>><button onclick="return confirm('Wirklich löschen? Erfasste Stunden bleiben erhalten.')" class=del title="Löschen" aria-label="Löschen"><?= icon('trash-can-outline') ?></button></form></div>
 <?php endforeach ?>
 <?php if (!$list): ?><tr><td>Noch keine Mitarbeitenden erfasst.<?php endif ?></table>
 <?php // Ein Infofenster je Person mit allen Angaben
@@ -86,7 +86,7 @@ $limitVal = fn(string $k) => $limitOld[$k] ?? ($limitEdit ? ($k === 'year' ? $li
 <?= form('settings', 'employer') ?><label>Name <input name="s[employer_name]" value="<?= e($set['employer_name']) ?>" maxlength=100></label><label>Adresse <input name="s[employer_address]" value="<?= e($set['employer_address']) ?>" maxlength=200></label><button class="right">Speichern</button></form>
 <h1><span class="badge"><?= icon('palette') ?></span>Farben</h1>
 <?= form('palette', 'palette') ?><label class="switch"><input type=checkbox role=switch name=colorblind value=1<?= $colorblind ? ' checked' : '' ?> onchange="this.form.submit()"> Farben für Rot-Grün-Blinde</label>
-<span class="preview" aria-hidden="true"><?php for ($i = 0; $i < COLORS; $i++): ?><i class="dot" style="--c:var(--s<?= $i ?>)"></i><?php endfor ?></span></form>
+<span class="preview" aria-hidden="true"><?php foreach (array_keys(color_names()) as $i): ?><i class="dot" style="--c:<?= color_var($i) ?>"></i><?php endforeach ?></span></form>
 <p><small>Gilt für den Wochenplan, die Statistik und die Farbauswahl.</small></p>
 <?php require __DIR__ . '/import.php'; ?>
 <h1><span class="badge"><?= icon('file-document-edit') ?></span>Vorlage der Lohnabrechnung</h1>

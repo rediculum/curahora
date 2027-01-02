@@ -16,13 +16,16 @@ function time_select(string $name, string $label, string $time): string {
     return "<fieldset class=time><legend>$label</legend><select name={$name}_h aria-label=\"$label Stunde\">$hours</select>"
         . "<span>:</span><select name={$name}_m aria-label=\"$label Minute\">$minutes</select></fieldset>";
 }
-// Farbe je Person für Wochenplan und Statistik
-function person_colors(): array { global $employees; return array_map(fn($c) => "var(--s$c)", array_column($employees, 'color', 'id')); }
-// Farbauswahl: ein Punkt je Farbe, in der Reihenfolge von --s0 bis --s9 im Stylesheet
+// Farbe als CSS-Wert, je Person für Wochenplan und Statistik
+function color_var(int $c): string { return 'var(--s' . shown_color($c) . ')'; }
+function person_colors(): array { global $employees; return array_map(fn($c) => color_var((int)$c), array_column($employees, 'color', 'id')); }
+// Farbauswahl: ein Punkt je wählbare Farbe. Der gewählte behält die gespeicherte Nummer,
+// damit Speichern in der einen Palette die Farbe der anderen nicht verändert
 function swatches(int $selected): string {
-    global $colorblind;
     $out = '<fieldset class="swatches"><legend>Farbe</legend>';
-    foreach (['Blau', 'Orange', 'Türkis', 'Gelb', 'Rosa', 'Grün', 'Violett', $colorblind ? 'Braun' : 'Rot', 'Hellgrau', 'Dunkelgrau'] as $i => $name)
-        $out .= "<input type=radio name=color value=$i style=\"--c:var(--s$i)\" title=\"$name\" aria-label=\"$name\"" . ($i === $selected ? ' checked' : '') . '>';
+    foreach (color_names() as $i => $name) {
+        $on = $i === shown_color($selected);
+        $out .= '<input type=radio name=color value=' . ($on ? $selected : $i) . ' style="--c:' . color_var($i) . "\" title=\"$name\" aria-label=\"$name\"" . ($on ? ' checked' : '') . '>';
+    }
     return $out . '</fieldset>';
 }
