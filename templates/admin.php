@@ -84,6 +84,10 @@ $limitVal = fn(string $k) => $limitOld[$k] ?? ($limitEdit ? ($k === 'year' ? $li
 </dialog>
 <h1><span class="badge"><?= icon('domain') ?></span>Arbeitgeber</h1>
 <?= form('settings', 'employer') ?><label>Name <input name="s[employer_name]" value="<?= e($set['employer_name']) ?>" maxlength=100></label><label>Adresse <input name="s[employer_address]" value="<?= e($set['employer_address']) ?>" maxlength=200></label><button class="right">Speichern</button></form>
+<h1><span class="badge"><?= icon('palette') ?></span>Farben</h1>
+<?= form('palette', 'palette') ?><label class="switch"><input type=checkbox role=switch name=colorblind value=1<?= $colorblind ? ' checked' : '' ?> onchange="this.form.submit()"> Farben für Rot-Grün-Blinde</label>
+<span class="preview" aria-hidden="true"><?php for ($i = 0; $i < 8; $i++): ?><i class="dot" style="--c:var(--s<?= $i ?>)"></i><?php endfor ?></span></form>
+<p><small>Gilt für den Wochenplan, die Statistik und die Farbauswahl.</small></p>
 <?php require __DIR__ . '/import.php'; ?>
 <h1><span class="badge"><?= icon('file-document-edit') ?></span>Vorlage der Lohnabrechnung</h1>
 <p><button type="button" data-open="template-dialog">Vorlage bearbeiten</button></p>
