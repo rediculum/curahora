@@ -565,3 +565,8 @@ html .switch input{appearance:none;position:relative;flex:none;width:2.9rem;min-
 .palette .preview .dot{width:1.2rem;height:1.2rem;margin:0}
 /* Wochenplan am Computer breiter als der Rest der App, soweit der Bildschirm Platz bietet */
 @media screen and (min-width:701px){.weeknav,.plan{--wide:max(100%,min(100vw - 3rem,90rem));width:var(--wide);margin-left:calc((100% - var(--wide)) / 2)}}
+/* Schmale Einträge (gleichzeitige nebeneinander): Titel über mehrere Zeilen, ganz schmal ohne Zeit */
+.plan .shift{container-type:inline-size}
+@container (max-width:4.3rem){.plan .shift small{display:none}}
+@container (max-width:7rem){.plan .shift b{white-space:normal;text-overflow:clip;overflow-wrap:anywhere;hyphens:auto;line-height:1.2}}
+@container (max-width:2.8rem){.plan .shift b{margin-left:-.2rem;margin-right:-.25rem;font-size:.7rem}}
