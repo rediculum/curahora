@@ -20,7 +20,7 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 - **NBU-Abzug** (Nichtberufsunfallversicherung) pro Person ein- und ausschaltbar, mit Hinweis, sobald die Schwelle von 8 Wochenstunden erreicht ist (Durchschnitt oder Mehrheit der Wochen der letzten 3 bzw. 12 Monate). Der Prämiensatz wird in der Verwaltung eingetragen
 - **Jahresübersicht** je Person und total; am Bildschirm zusätzlich «Noch verfügbar» bis zu den Lohngrenzen (Franken, Prozent und Stunden), im Ausdruck ohne Grenzen
 - **Statistik** mit Anteilen je Person, Stunden pro Monat samt Vorjahr, Heatmap über das Jahr und betreuten Wochentagen; Druck oder PDF über den Browser
-- **Verwaltung** von Mitarbeitenden, Abzugssätzen, Lohngrenzen, Arbeitgeber und Abrechnungsvorlage
+- **Verwaltung** von Mitarbeitenden, Abzugssätzen, Lohngrenzen, Arbeitgeber, Farben und Abrechnungsvorlage
 - **CSV-Import** mit Vorschau und Erkennung bereits vorhandener Einsätze
 - Stundensatz und Abzugssätze werden **pro Einsatz gespeichert**: Spätere Änderungen verändern alte Abrechnungen nicht
 - Titel mit dem Namen des Arbeitgebers, der in der Regel die betreute Person ist
