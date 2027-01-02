@@ -563,3 +563,5 @@ html .switch input{appearance:none;position:relative;flex:none;width:2.9rem;min-
 .switch input:checked::before{left:1.4rem}
 .palette .preview{display:flex;gap:.4rem}
 .palette .preview .dot{width:1.2rem;height:1.2rem;margin:0}
+/* Wochenplan am Computer breiter als der Rest der App, soweit der Bildschirm Platz bietet */
+@media screen and (min-width:701px){.weeknav,.plan{--wide:max(100%,min(100vw - 3rem,90rem));width:var(--wide);margin-left:calc((100% - var(--wide)) / 2)}}
