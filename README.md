@@ -124,6 +124,14 @@ server {
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         fastcgi_pass php:9000;   # anpassen
     }
+    # Nur die Statusseite ist ohne Passwort erreichbar, mit fest vorgegebener Anfrage
+    location = /health {
+        auth_basic off;
+        fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+        fastcgi_param REQUEST_METHOD GET;
+        fastcgi_param QUERY_STRING p=health;
+        fastcgi_pass php:9000;   # anpassen
+    }
     location ~ \.php$ { return 404; }
 }
 ```
@@ -139,6 +147,12 @@ printf 'benutzer:%s\n' "$(openssl passwd -apr1)" > curahora.htpasswd
 ```
 
 Zusätzlich empfiehlt sich, den Zugriff auf Heimnetz oder VPN zu beschränken.
+
+### Überwachung
+
+`/health` antwortet mit Status 200 und `OK`, wenn PHP läuft und die Datenbank lesbar, unbeschädigt und beschreibbar ist, sonst mit 503. Die Seite zeigt keine Daten und ändert nichts. Nach einer neuen Installation die App zuerst einmal öffnen, damit die Datenbank existiert.
+
+Beispiel für [Uptime Kuma](https://github.com/louislam/uptime-kuma): Typ «HTTP(s) - Keyword», URL `https://curahora.example.com/health`, Keyword `OK`. Die Adresse ist im nginx-Beispiel oben vom Passwortschutz ausgenommen; ohne diesen Eintrag geht `/?p=health`.
 
 ## Erste Schritte
 
@@ -181,7 +195,7 @@ Die App ersetzt keine Beratung. Massgebend sind die Angaben der zuständigen Aus
 
 ```
 public/      index.php, style.css, theme.js, Favicons
-src/         Datenbank mit Startwerten, Lohnberechnung, QR-Code, Import, Version
+src/         Datenbank mit Startwerten, Lohnberechnung, QR-Code, Import, Statusseite, Version
 templates/   HTML-Ansichten
 docs/        Bildschirmfotos
 ```
