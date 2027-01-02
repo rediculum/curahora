@@ -536,6 +536,11 @@ html .swatches input{appearance:none;flex:none;display:grid;place-items:center;w
 .plan .shift.private{border:2px dashed var(--c);background:var(--card);line-height:1.25}
 .plan .shift.private b{margin-top:-.05rem}
 .plan-list a.private{border:2px dashed var(--c);background:none}
+/* Ausgefüllt: weisse oder dunkle Schrift, je nach Helligkeit der Farbe */
+.plan .shift.private.filled,.plan-list a.private.filled{border:0;background:var(--c);color:#fff;color:oklch(from var(--c) clamp(.15,(.6 - l) * 1000,1) 0 0)}
+.plan .shift.private.filled{padding:.1rem .5rem}
+.plan-list a.private.filled{padding:.55rem .75rem}
+.plan .shift.private.filled small,.plan-list a.private.filled span{opacity:1}
 .plan-list a b{min-width:0;overflow-wrap:anywhere}
 @media screen and (min-width:701px){.newhours.private .swatches{flex:0 0 auto;max-width:11.1rem}}
 @media screen and (max-width:700px){
@@ -549,12 +554,12 @@ html fieldset.swatches{display:grid;grid-template-columns:repeat(5,1fr);justify-
 @media print{html:root:root[data-palette=colorblind]{--s0:#003a8c;--s1:#5c2b13;--s2:#3f93f7;--s3:#efce22;--s8:#b2b2b2;--s9:#707070}}
 @media screen and (min-width:701px){:root[data-palette=colorblind] .newhours.private .swatches{max-width:6.5rem}}
 @media screen and (max-width:700px){:root[data-palette=colorblind] fieldset.swatches{grid-template-columns:repeat(6,1fr)}}
-form.palette{align-items:center;justify-content:space-between}
+form.palette{flex-direction:column;align-items:stretch;gap:.9rem}
+.palette>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
 label.switch{display:flex;align-items:center;gap:.7rem;cursor:pointer}
 html .switch input{appearance:none;position:relative;flex:none;width:2.9rem;min-width:0;height:1.7rem;min-height:0;margin:0;padding:0;border:0;border-radius:1rem;background:color-mix(in srgb,var(--text) 35%,var(--card));cursor:pointer}
 .switch input::before{content:"";position:absolute;top:.2rem;left:.2rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;transition:left .15s}
 .switch input:checked{background:var(--accent)}
 .switch input:checked::before{left:1.4rem}
 .palette .preview{display:flex;gap:.4rem}
-@media screen and (max-width:700px){form.palette{align-items:flex-start}}
 .palette .preview .dot{width:1.2rem;height:1.2rem;margin:0}
