@@ -21,9 +21,12 @@ $clock = fn(string $k, string $default): string => isset($old[$k . '_h'], $old[$
 <?php if ($error && !$edit && !$private): ?><p role="alert"><?= e($error) ?></p><?php endif ?>
 <?php if ($kind): // Solange ein Termin im Fenster offen ist, bleibt dieses Formular leer
     $new = $private ? null : $old; ?>
-<?= form('private', 'newhours private') ?><input type=hidden name=id value=""><label class="title">Titel <input name=title maxlength=100 value="<?= $new ? e($val('title', '')) : '' ?>" required></label><label>Datum <input type=date name=day value="<?= $new ? e($val('day', '')) : date('Y-m-d') ?>" required></label><?= time_select('from', 'Von', $new ? $clock('from', '10:00') : '10:00') ?><?= time_select('to', 'Bis', $new ? $clock('to', '11:00') : '11:00') ?><?= swatches($new ? color_value($new['color'] ?? null) : 0) ?><button>Speichern</button></form>
+<?= form('private', 'newhours private') ?><input type=hidden name=id value=""><label class="title">Titel <input name=title maxlength=100 list=titles autocomplete=off value="<?= $new ? e($val('title', '')) : '' ?>" required></label><label>Datum <input type=date name=day value="<?= $new ? e($val('day', '')) : date('Y-m-d') ?>" required></label><?= time_select('from', 'Von', $new ? $clock('from', '10:00') : '10:00') ?><?= time_select('to', 'Bis', $new ? $clock('to', '11:00') : '11:00') ?><?= swatches($new ? color_value($new['color'] ?? null) : 0) ?><button>Speichern</button></form>
 <?php else: ?>
 <?= form('hours', 'newhours') ?><input type=hidden name=id value=""><label>Person <select name=employee required><?= options() ?></select></label><label>Datum <input type=date name=day value="<?= date('Y-m-d') ?>" required></label><?= time_select('from', 'Von', '10:00') ?><?= time_select('to', 'Bis', '14:00') ?><button>Speichern</button></form>
+<?php endif ?>
+<?php if ($kind || $private): // Bisherige Titel als Vorschläge, die zuletzt verwendeten zuerst ?>
+<datalist id="titles"><?php foreach (q('SELECT title FROM appointments GROUP BY title ORDER BY MAX(day) DESC LIMIT 20') as $r): ?><option value="<?= e($r['title']) ?>"><?php endforeach ?></datalist>
 <?php endif ?>
 <?php require __DIR__ . '/plan.php'; ?>
 <?php if ($edit): // Bearbeiten im Popup; Schliessen führt zurück zur Liste ?>
@@ -46,7 +49,7 @@ $clock = fn(string $k, string $default): string => isset($old[$k . '_h'], $old[$
 <?= form('private', 'dialog-form') ?><input type=hidden name=id value="<?= $private['id'] ?>">
 <h2 id="hours-title"><?= icon('clock-edit-outline') ?>Privaten Termin bearbeiten</h2>
 <?php if ($error): ?><p role="alert"><?= e($error) ?></p><?php endif ?>
-<label>Titel <input name=title maxlength=100 value="<?= e($val('title', '')) ?>" required></label>
+<label>Titel <input name=title maxlength=100 list=titles autocomplete=off value="<?= e($val('title', '')) ?>" required></label>
 <label>Datum <input type=date name=day value="<?= e($val('day', '')) ?>" required></label>
 <div class="times-row"><?= time_select('from', 'Von', $clock('from', '10:00')) ?><?= time_select('to', 'Bis', $clock('to', '11:00')) ?></div>
 <?= swatches($old ? color_value($old['color'] ?? null) : (int)$private['color']) ?>
