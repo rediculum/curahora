@@ -49,7 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
         dialog.addEventListener('close', () => {
             if (dialog.dataset.back) location.href = dialog.dataset.back;
             else {
-                form.querySelectorAll('input:not([type=hidden])').forEach(i => { i.value = ''; });
+                form.querySelectorAll('input:not([type=hidden])').forEach(i => {
+                // Bei Häkchen und Auswahlpunkten ist der Wert fest, nur die Wahl wird zurückgesetzt
+                if (i.type === 'checkbox' || i.type === 'radio') i.checked = i.defaultChecked;
+                else i.value = '';
+            });
                 // Nicht gespeicherte Änderungen an der Vorlage verwerfen
                 form.querySelectorAll('textarea').forEach(t => { t.value = t.defaultValue; });
                 dialog.querySelector('[role=alert]')?.remove();
