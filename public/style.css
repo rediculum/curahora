@@ -558,7 +558,7 @@ html .swatches input{appearance:none;flex:none;display:grid;place-items:center;w
 @media screen and (min-width:701px){.newhours.private .swatches{flex:0 0 auto;max-width:11.1rem}}
 @media screen and (max-width:700px){
 .kind{display:flex}.kind a{flex:1}
-html .newhours.private>label,html .newhours.private>.swatches{grid-column:1/-1}
+html .newhours.private>.swatches{grid-column:1/-1}
 html fieldset.swatches{display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;gap:.5rem}}
 /* Farben für Rot-Grün-Blinde: nur sechs, auch in der Helligkeit verschieden, Flächen etwas kräftiger */
 :root[data-palette=colorblind]{--fill:30%;--s0:#003a8c;--s1:#5c2b13;--s2:#70b5ff;--s3:#efce22;--s8:#b2b2b2;--s9:#707070}
