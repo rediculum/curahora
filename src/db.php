@@ -50,7 +50,7 @@ if (!in_array('pct_nbu', array_column(q('PRAGMA table_info(hours)'), 'name'), tr
     $db->exec('COMMIT');
 }
 
-// Seit 1.7: Farbe je Person (0 bis 7). Bestehende behalten die Farbe, die bisher aus der Reihenfolge entstand
+// Seit 1.7: Farbe je Person. Bestehende behalten die Farbe, die bisher aus der Reihenfolge entstand
 if (!in_array('color', array_column(q('PRAGMA table_info(employees)'), 'name'), true)) {
     $db->exec('BEGIN IMMEDIATE');
     if (!in_array('color', array_column(q('PRAGMA table_info(employees)'), 'name'), true)) {
@@ -66,11 +66,13 @@ if (!in_array('appointments', $tables, true)) {
         time_from TEXT NOT NULL, time_to TEXT NOT NULL, color INTEGER NOT NULL DEFAULT 0)');
 }
 
-// Farbe aus einem Formular, immer 0 bis 7
-function color_value(mixed $v): int { return is_string($v) && preg_match('/^[0-7]$/D', $v) ? (int)$v : 0; }
+// Farben werden als Nummer gespeichert, --s0 bis --s9 im Stylesheet
+const COLORS = 10;
+// Farbe aus einem Formular, immer eine gültige Nummer
+function color_value(mixed $v): int { return is_string($v) && preg_match('/^\d$/D', $v) ? (int)$v : 0; }
 // Vorschlag für eine neue Person: die bei aktiven Personen am seltensten gewählte Farbe
 function next_color(): int {
-    $count = array_fill(0, 8, 0);
+    $count = array_fill(0, COLORS, 0);
     foreach (q('SELECT color FROM employees WHERE active=1') as $x) $count[$x['color']]++;
     return array_search(min($count), $count, true);
 }

@@ -18,11 +18,11 @@ function time_select(string $name, string $label, string $time): string {
 }
 // Farbe je Person für Wochenplan und Statistik
 function person_colors(): array { global $employees; return array_map(fn($c) => "var(--s$c)", array_column($employees, 'color', 'id')); }
-// Farbauswahl: acht Punkte, die Werte 0 bis 7 entsprechen --s0 bis --s7 im Stylesheet
+// Farbauswahl: ein Punkt je Farbe, in der Reihenfolge von --s0 bis --s9 im Stylesheet
 function swatches(int $selected): string {
     global $colorblind;
     $out = '<fieldset class="swatches"><legend>Farbe</legend>';
-    foreach (['Blau', 'Orange', 'Türkis', 'Gelb', 'Rosa', 'Grün', 'Violett', $colorblind ? 'Braun' : 'Rot'] as $i => $name)
+    foreach (['Blau', 'Orange', 'Türkis', 'Gelb', 'Rosa', 'Grün', 'Violett', $colorblind ? 'Braun' : 'Rot', 'Hellgrau', 'Dunkelgrau'] as $i => $name)
         $out .= "<input type=radio name=color value=$i style=\"--c:var(--s$i)\" title=\"$name\" aria-label=\"$name\"" . ($i === $selected ? ' checked' : '') . '>';
     return $out . '</fieldset>';
 }
