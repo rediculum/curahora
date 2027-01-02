@@ -127,6 +127,7 @@ server {
     # Nur die Statusseite ist ohne Passwort erreichbar, mit fest vorgegebener Anfrage
     location = /health {
         auth_basic off;
+        allow all;               # nötig, falls oben eine IP-Liste mit «deny all» steht
         fastcgi_param SCRIPT_FILENAME $document_root/index.php;
         fastcgi_param REQUEST_METHOD GET;
         fastcgi_param QUERY_STRING p=health;
@@ -152,7 +153,7 @@ Zusätzlich empfiehlt sich, den Zugriff auf Heimnetz oder VPN zu beschränken.
 
 `/health` antwortet mit Status 200 und `OK`, wenn PHP läuft und die Datenbank lesbar, unbeschädigt und beschreibbar ist, sonst mit 503. Die Seite zeigt keine Daten und ändert nichts. Nach einer neuen Installation die App zuerst einmal öffnen, damit die Datenbank existiert.
 
-Beispiel für [Uptime Kuma](https://github.com/louislam/uptime-kuma): Typ «HTTP(s) - Keyword», URL `https://curahora.example.com/health`, Keyword `OK`. Die Adresse ist im nginx-Beispiel oben vom Passwortschutz ausgenommen; ohne diesen Eintrag geht `/?p=health`.
+Beispiel für [Uptime Kuma](https://github.com/louislam/uptime-kuma): Typ «HTTP(s) - Keyword», URL `https://curahora.example.com/health`, Keyword `OK`. Die Adresse ist im nginx-Beispiel oben vom Passwortschutz ausgenommen; ohne diesen Eintrag geht `/?p=health`. Antwortet `/health` mit 403, sperrt eine IP-Liste (`deny all`) den Zugriff: `allow all;` im Abschnitt `/health` hebt das auf, oder `allow` mit der festen IP der Überwachung und `deny all;` lässt nur diese zu.
 
 ## Erste Schritte
 
