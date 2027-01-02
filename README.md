@@ -19,7 +19,7 @@ Plain PHP und SQLite, ohne Framework und ohne Build-Schritt. Oberfläche in Deut
 
 ## Funktionen
 
-- **Zeiterfassung** in Viertelstunden, darunter die Woche als Plan (auf dem Telefon als Liste) mit den Totalen für Woche und Monat; ein Klick auf einen Einsatz öffnet ihn zum Bearbeiten oder Löschen; Druck oder PDF der Woche auf einer A4-Seite im Querformat
+- **Zeiterfassung** in Viertelstunden, darunter die Woche als Plan (auf dem Telefon als Liste) mit den Totalen für Woche und Monat; ein Klick auf einen Einsatz öffnet ihn zum Bearbeiten oder Löschen; Druck oder PDF der Woche auf einer A4-Seite im Querformat, oder als Bild zum Teilen, zum Beispiel mit WhatsApp
 - **Private Termine** mit Titel (bisherige werden vorgeschlagen) und Farbe im selben Wochenplan, als ausgefüllte Farbfläche; sie zählen nicht zu Stunden, Lohn und Statistik
 - **Farbe pro Person** wählbar, auf Wunsch mit einer Farbpalette für Rot-Grün-Blinde
 - **Lohnabrechnung** auf einer A4-Seite, Druck oder PDF über den Browser, mit Pfeilen zum Monatsblättern
